@@ -1,0 +1,457 @@
+{
+ "source": "The New Zealand Curriculum, English Years 0-10, November 2026 (in force 1 January 2027)",
+ "scope": "Reading strand, Practices column, Years 5-7",
+ "skills": [
+  {
+   "id": "infer",
+   "label": "Reading between the lines",
+   "tier": "core",
+   "scored": true,
+   "official": {
+    "5": [
+     {
+      "text": "Making inferences, using explicit and implicit evidence from the text (including quotes or references to images) and prior knowledge, to extend the understanding of a text and the author’s purpose",
+      "page": 34
+     }
+    ],
+    "6": [
+     {
+      "text": "Making inferences using explicit and implicit evidence, justifying the inferences using evidence from the text, and comparing their inferences with the interpretations of others",
+      "page": 34
+     }
+    ],
+    "7": [
+     {
+      "text": "Making inferences within a text and at a whole text level to develop understanding of settings, characters, themes and ideas and justifying inferences with explicit and implicit evidence",
+      "page": 48
+     }
+    ]
+   }
+  },
+  {
+   "id": "words-in-context",
+   "label": "Working out words",
+   "tier": "core",
+   "scored": true,
+   "official": {
+    "5": [
+     {
+      "text": "Inferring from the context and using an increasing knowledge of morphemes to independently determine the meaning of words with more than one affix",
+      "page": 33
+     },
+     {
+      "text": "Using knowledge from other Year 5 learning areas and topics to determine the meaning of root and base words, whole words, and phrases in a text",
+      "page": 33
+     }
+    ],
+    "6": [
+     {
+      "text": "Independently inferring from the context and knowledge of morphemes to understand challenging words",
+      "page": 33
+     },
+     {
+      "text": "Using knowledge from other Year 6 learning areas and topics to determine the meaning of base words, whole words, and phrases in a text",
+      "page": 33
+     },
+     {
+      "text": "Identifying idioms and expressions from their own and others’ cultures",
+      "page": 33
+     }
+    ],
+    "7": [
+     {
+      "text": "Using a range of strategies to ascertain the meaning of academic and content-specific words and phrases in year-level texts",
+      "page": 47
+     },
+     {
+      "text": "Identifying roots and affixes to determine meaning of unfamiliar words",
+      "page": 47
+     },
+     {
+      "text": "Using year-appropriate academic and content-specific words and phrases with accuracy",
+      "page": 47
+     },
+     {
+      "text": "Using print and digital dictionaries for pronunciation and definition, for both English and everyday te reo Māori",
+      "page": 47
+     }
+    ]
+   }
+  },
+  {
+   "id": "key-ideas",
+   "label": "Finding what matters",
+   "tier": "core",
+   "scored": true,
+   "official": {
+    "5": [
+     {
+      "text": "Summarising a text by organising key details to show how the ideas and messages are introduced and connected across the text",
+      "page": 34
+     }
+    ],
+    "6": [
+     {
+      "text": "Summarising a text by identifying how the key ideas or messages develop across the whole text and organising key details to show how ideas build, shift, or connect to reveal deeper meanings",
+      "page": 34
+     }
+    ],
+    "7": [
+     {
+      "text": "Identifying and summarising key ideas and themes in texts, explaining how supporting details develop and connect these ideas",
+      "page": 48
+     }
+    ]
+   }
+  },
+  {
+   "id": "conclude",
+   "label": "Drawing a conclusion",
+   "tier": "core",
+   "scored": true,
+   "official": {
+    "5": [
+     {
+      "text": "Identifying and interpreting key details and implied information to draw a supported conclusion about the meaning of the text or the author’s intended message",
+      "page": 35
+     }
+    ],
+    "6": [
+     {
+      "text": "Interpreting key details and implied information to draw a reasoned conclusion about the whole text that is supported by evidence, reflects thoughtful analysis, and connects the messages and meaning to broader ideas, concepts, or the author’s purpose",
+      "page": 35
+     }
+    ],
+    "7": [
+     {
+      "text": "Drawing conclusions by selecting and explaining evidence that supports a reasoned interpretation of the author’s purpose, message, or viewpoint",
+      "page": 48
+     }
+    ]
+   }
+  },
+  {
+   "id": "viewpoint",
+   "label": "Whose side is this?",
+   "tier": "core",
+   "scored": true,
+   "official": {
+    "5": [
+     {
+      "text": "Identifying how people, places, or the natural world are portrayed in pūrākau and considering the messages these portrayals may convey",
+      "page": 35,
+      "scored": false
+     }
+    ],
+    "6": [
+     {
+      "text": "Identifying bias in a text by recognising when an author presents only one side of an issue or omits key information to influence the audience",
+      "page": 35
+     },
+     {
+      "text": "Considering who created a digital media text, why it was made, and whether the information can be trusted",
+      "page": 35
+     },
+     {
+      "text": "Identifying how people, places, or the natural world are portrayed in pūrākau and considering the messages these portrayals may convey",
+      "page": 35,
+      "scored": false
+     }
+    ],
+    "7": [
+     {
+      "text": "Considering the author’s purpose that underpins the text by examining content, structure, and form",
+      "page": 48
+     },
+     {
+      "text": "Explaining how topics, people, places, or ideas are represented in texts",
+      "page": 48
+     },
+     {
+      "text": "Identifying the positions and perspectives that are represented and how the text is influenced by the time and place it was created",
+      "page": 48
+     },
+     {
+      "text": "Explaining how texts from New Zealand reflect culture, history, or values through the way they represent topics, people, places, and ideas",
+      "page": 48
+     }
+    ]
+   }
+  },
+  {
+   "id": "compare",
+   "label": "Comparing sources",
+   "tier": "second",
+   "scored": true,
+   "official": {
+    "5": [
+     {
+      "text": "Comparing how people, places, or ideas are represented in different texts and explaining how these representations influence the audience",
+      "page": 35
+     },
+     {
+      "text": "Making connections within and between texts, describing how the ideas in texts connect with their own topic knowledge, lived experiences, cultural knowledge, and practices",
+      "page": 35
+     }
+    ],
+    "6": [
+     {
+      "text": "Identifying and comparing how effectively different texts use structure, language, and visual features to suit their purpose and audience",
+      "page": 34
+     },
+     {
+      "text": "Making connections within and between texts, explaining how the ideas in texts connect with their own knowledge, lived experiences, cultural knowledge, and practices, considering the interpretations and ideas of others",
+      "page": 35
+     }
+    ],
+    "7": [
+     {
+      "text": "Explaining similarities and differences in how media and digital media texts present the same topic or idea depending on the context and purpose",
+      "page": 48
+     },
+     {
+      "text": "Explaining how ideas in texts connect to experiences, skills, knowledge, and other texts",
+      "page": 48
+     },
+     {
+      "text": "Using evidence from a text, along with prior knowledge, to interpret meaning and compare with other texts",
+      "page": 48
+     }
+    ]
+   }
+  },
+  {
+   "id": "wording",
+   "label": "How the words work on you",
+   "tier": "second",
+   "scored": true,
+   "official": {
+    "5": [
+     {
+      "text": "Explaining how authors use language to create impact, including how literal language communicates facts or direct meaning, and how figurative language adds depth, emotion, or imagery to a text",
+      "page": 34
+     }
+    ],
+    "6": [
+     {
+      "text": "Explaining how authors use language to create meaning and impact",
+      "page": 34
+     },
+     {
+      "text": "Identifying persuasive techniques and explaining how these techniques are used to influence the audience",
+      "page": 34
+     }
+    ],
+    "7": [
+     {
+      "text": "Identifying language features in texts and explaining how these features contribute to meaning and influence the audience",
+      "page": 47
+     }
+    ]
+   }
+  },
+  {
+   "id": "build",
+   "label": "How a text is built",
+   "tier": "second",
+   "scored": true,
+   "official": {
+    "5": [
+     {
+      "text": "Exploring how authors use structure, language, and text features to communicate ideas clearly and support their purpose",
+      "page": 34
+     }
+    ],
+    "6": [
+     {
+      "text": "Explaining how features such as images, sound, and layout are used in media texts to inform, entertain, or influence the audience",
+      "page": 34
+     },
+     {
+      "text": "Explaining how digital features help communicate meaning and support understanding in digital media texts",
+      "page": 34
+     }
+    ],
+    "7": [
+     {
+      "text": "Identifying different text forms created for specific purposes and explaining how these shape the audience’s experience",
+      "page": 47
+     },
+     {
+      "text": "Describing how authors use characterisation, setting, and plot to shape meaning in texts",
+      "page": 47
+     },
+     {
+      "text": "Identifying structural parts of texts and explaining how these contribute to the overall meaning",
+      "page": 47
+     },
+     {
+      "text": "Identifying visual features and explaining how these features contribute to meaning and influence the audience",
+      "page": 47
+     },
+     {
+      "text": "Identifying and examining how specific features of digital media texts communicate messages and influence audience understanding and engagement",
+      "page": 47
+     }
+    ]
+   }
+  },
+  {
+   "id": "monitor",
+   "label": "Checking you understood",
+   "tier": "supported",
+   "scored": false,
+   "official": {
+    "5": [
+     {
+      "text": "Monitoring and confirming their understanding across a range of texts and sources of information by annotating, rereading, adjusting their reading rate, asking and answering questions, and visualising",
+      "page": 34
+     }
+    ],
+    "6": [
+     {
+      "text": "Monitoring and confirming their understanding across a range of texts and sources of information by annotating, rereading, adjusting their reading rate, asking and answering questions, and visualising",
+      "page": 34
+     }
+    ],
+    "7": [
+     {
+      "text": "Monitoring and confirming their understanding across a range of texts and sources by selecting appropriate strategies",
+      "page": 48
+     }
+    ]
+   }
+  },
+  {
+   "id": "interpret",
+   "label": "Sharing interpretations",
+   "tier": "supported",
+   "scored": false,
+   "official": {
+    "5": [
+     {
+      "text": "Contributing to text discussions by building on others’ ideas and comparing different interpretations",
+      "page": 35
+     }
+    ],
+    "6": [
+     {
+      "text": "Providing interpretations about how topics are addressed in texts and how messages are conveyed, providing evidence from the text and prior knowledge to support their ideas",
+      "page": 35
+     }
+    ],
+    "7": [
+     {
+      "text": "Acknowledging and building on others’ ideas, respectfully challenging other students’ interpretations",
+      "page": 48
+     },
+     {
+      "text": "Identifying cultural and social elements that are represented in a range of texts and explaining how they help communicate meaning",
+      "page": 48,
+      "scored": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "decoding",
+   "label": "Decoding",
+   "tier": "out",
+   "scored": false,
+   "official": {
+    "5": [
+     {
+      "text": "Decoding multi-syllable words by applying their knowledge of English and te reo Māori: phonics, syllables, morphemes, word origins",
+      "page": 33
+     }
+    ],
+    "6": [
+     {
+      "text": "Decoding multi-syllable words by applying their knowledge of English and te reo Māori: phonics, syllables, morphemes, word origins",
+      "page": 33
+     }
+    ]
+   }
+  },
+  {
+   "id": "fluency",
+   "label": "Fluency",
+   "tier": "out",
+   "scored": false,
+   "official": {
+    "5": [
+     {
+      "text": "Reading year-level texts accurately and expressively, including correct pronunciation of kupu Māori, reflecting understanding of the text while maintaining a natural pace of reading, at oral fluency rates appropriate for Year 5 students",
+      "page": 33
+     }
+    ],
+    "6": [
+     {
+      "text": "Reading year-level texts accurately and expressively, including correct pronunciation of kupu Māori, reflecting understanding of the text while maintaining a natural pace of reading, at oral fluency rates appropriate for Year 6 students",
+      "page": 33
+     }
+    ],
+    "7": [
+     {
+      "text": "Reading year-level texts accurately and expressively, including correct pronunciation of kupu Māori, reflecting understanding of the text while maintaining a natural pace of reading",
+      "page": 47
+     },
+     {
+      "text": "Adjusting their reading expression and intonation according to the purpose of reading and the nature of the texts they are reading",
+      "page": 47
+     }
+    ]
+   }
+  },
+  {
+   "id": "reading-habits",
+   "label": "Choosing texts and stamina",
+   "tier": "out",
+   "scored": false,
+   "official": {
+    "5": [
+     {
+      "text": "Using strategies for identifying and selecting texts based on their interests",
+      "page": 33
+     },
+     {
+      "text": "Identifying their strengths and successes",
+      "page": 33
+     },
+     {
+      "text": "Reading for longer periods by choosing familiar or interesting texts and using strategies to stay focused, such as finding a quiet space and setting reading goals",
+      "page": 33
+     }
+    ],
+    "6": [
+     {
+      "text": "Using strategies for identifying and selecting texts based on their interests",
+      "page": 33
+     },
+     {
+      "text": "Identifying their strengths and successes",
+      "page": 33
+     },
+     {
+      "text": "Reading for longer periods by choosing familiar or interesting texts and using strategies to stay focused, such as finding a quiet space and setting reading goals",
+      "page": 33
+     }
+    ],
+    "7": [
+     {
+      "text": "Using a range of strategies for identifying and selecting texts, including how to choose an appropriate level of challenge and to expand their repertoire of texts",
+      "page": 47
+     },
+     {
+      "text": "Discussing preferences and opinions about texts being engaged with independently",
+      "page": 47
+     },
+     {
+      "text": "Applying strategies for sustained independent reading to engage with longer and more complex texts",
+      "page": 47
+     }
+    ]
+   }
+  }
+ ]
+}
