@@ -63,6 +63,12 @@
     thabo: { skin: '#5a3a26', hair: '#1c1512', style: 'short', coat: '#4f7d46', trim: '#dbe6ae', x: ['scarf'] },
     fortuin: { skin: '#b07a50', hair: '#8b939b', style: 'bun', coat: '#6b3f6f', trim: '#f6dca0', x: ['specs', 'pearls'] },
     zanele: { skin: '#6f452c', hair: '#1c1512', style: 'plaits', coat: '#f1f6f7', trim: '#2fa396', x: ['specs'] },
+    photog: { skin: '#c98d5e', hair: '#3a2a22', style: 'curl', coat: '#50688a', trim: '#fff', x: ['beret'] },
+    porter: { skin: '#8d5a3a', hair: '#c4c8cc', style: 'bald', coat: '#1b3550', trim: '#8a94a0', x: ['tash', 'specs'] },
+    igshaan: { skin: '#a8703f', hair: '#3a3a3f', style: 'short', coat: '#2c6e8f', trim: '#f6dca0', x: ['cap', 'stripes'] },
+    ranger: { skin: '#8d5a3a', hair: '#241a16', style: 'bun', coat: '#77a648', trim: '#f0e4c4', x: ['cap'] },
+    landlady: { skin: '#efc7a4', hair: '#c9cdd2', style: 'curl', coat: '#7d5ba6', trim: '#fff', x: ['specs', 'pearls'] },
+    tariq: { skin: '#b57d52', hair: '#1f1a1a', style: 'short', coat: '#d1495b', trim: '#fff', x: [] },
     clerk: { skin: '#c68a5c', hair: '#2b1b14', style: 'bun', coat: '#a8432a', trim: '#f3b98a', x: ['flower'] },
     ruth: { skin: '#7a4a2c', hair: '#8b939b', style: 'afro', coat: '#4a4585', trim: '#8d86c9', x: ['specs'] },
     librarian: { skin: '#e9bd98', hair: '#77808a', style: 'short', coat: '#527a35', trim: '#dbe6ae', x: ['specs'] },
@@ -99,6 +105,10 @@
     modder: ['Modderfontein', 'gauteng', 28.17, -26.08], harties: ['Hartbeespoort', 'gauteng', 27.87, -25.72], orlando: ['Orlando, Soweto', 'gauteng', 27.92, -26.25], alex: ['Alexandra', 'gauteng', 28.1, -26.1], vereen: ['Vereeniging', 'gauteng', 27.93, -26.67],
     photos: ['Johannesburg', 'gauteng', 28.045, -26.2], sterk: ['Sterkfontein', 'gauteng', 27.73, -26.02], carleton: ['Carletonville', 'gauteng', 27.4, -26.36], pilanes: ['Pilanesberg', 'gauteng', 27.1, -25.25], benoni: ['Benoni', 'gauteng', 28.32, -26.19],
     springs: ['Springs', 'gauteng', 28.44, -26.25], boksburg: ['Boksburg', 'gauteng', 28.26, -26.21], rusten: ['Rustenburg', 'gauteng', 27.24, -25.67],
+    gun: ['Cape Town', 'cape', 18.41, -33.915], simons: ['Simon’s Town', 'cape', 18.43, -34.19], hermanus: ['Hermanus', 'cape', 19.24, -34.42], point: ['Cape Point', 'cape', 18.49, -34.35], obs: ['Observatory', 'cape', 18.477, -33.934], bellville: ['Bellville', 'cape', 18.63, -33.9],
+    durbanville: ['Durbanville', 'cape', 18.65, -33.83], kalk: ['Kalk Bay', 'cape', 18.449, -34.128], hout: ['Hout Bay', 'cape', 18.35, -34.045], paarl: ['Paarl', 'cape', 18.97, -33.73],
+    aquarium: ['Cape Town', 'cape', 18.42, -33.91], bettys: ['Betty’s Bay', 'cape', 18.89, -34.372], robben: ['Robben Island', 'cape', 18.367, -33.807], dassen: ['Dassen Island', 'cape', 18.088, -33.424], stellies: ['Stellenbosch', 'cape', 18.86, -33.934], fransch: ['Franschhoek', 'cape', 19.12, -33.91],
+    kraai: ['Kraaifontein', 'cape', 18.72, -33.85], boulders: ['Boulders Beach', 'cape', 18.452, -34.197], muizen: ['Muizenberg', 'cape', 18.47, -34.105], fishhoek: ['Fish Hoek', 'cape', 18.43, -34.137],
     maps: ['Singapore', 'singapore', 103.85, 1.295], ubin: ['Pulau Ubin', 'singapore', 103.965, 1.412], coney: ['Coney Island', 'singapore', 103.922, 1.409], stjohn: ['St John’s Island', 'singapore', 103.85, 1.22], pinang: ['Tanjung Pinang', 'singapore', 104.45, 0.93], uban: ['Tanjung Uban', 'singapore', 104.22, 1.07], penyengat: ['Penyengat', 'singapore', 104.41, 0.93], senja: ['Pulau Senja', 'singapore', 103.62, 1.13], kosong: ['Pulau Kosong', 'singapore', 104.2, 1.27], dua: ['Pulau Dua', 'singapore', 103.72, 1.15] })) { const m = MAPS[map]; PLACES[id] = [name, Math.round((lon - m.lon) * m.kx), Math.round((m.lat - lat) * m.ky), map]; }
   const arc = ([x, y], [u, v]) => `M${x} ${y}Q${(x + u) / 2} ${Math.min(y, v) - Math.min(90, 30 + Math.hypot(u - x, v - y) / 5)} ${u} ${v}`;
   const pin = (n, [x, y], { on, left, size }) => `<g class="pin${on ? ' on' : ''}" transform="translate(${x * (1 - size)} ${y * (1 - size)}) scale(${size})">${p(`M${x} ${y}C${x - 16} ${y - 20} ${x - 14} ${y - 40} ${x} ${y - 40}S${x + 16} ${y - 20} ${x} ${y}z`, on ? '#f6b93b' : '#dce8ec')}${c(x, y - 27, 6, INK)}<text x="${x + (left ? -20 : 20)}" y="${y - 18}" text-anchor="${left ? 'end' : 'start'}">${n}</text></g>`;
@@ -108,7 +118,7 @@
     const local = MAPS[PLACES[pins[0].id][3]], tall = matchMedia('(orientation: portrait)').matches, at = {};
     let last = null;
     for (const id of [...route, ...pins.map((x) => x.id)]) { if (at[id]) { last = at[id]; continue; } let [, x, y] = PLACES[id]; if (!local && last) for (const o of [-1200, 1200]) if (Math.abs(x + o - last[0]) + 200 < Math.abs(x - last[0])) { x += o; break; } last = at[id] = [x, y]; }
-    const P = pins.map((x) => at[x.id]), mid = P.reduce((n, q) => n + q[0], 0) / P.length, near = (q) => P.some((z) => z[0] > q[0] && z[0] - q[0] < 50 && Math.abs(z[1] - q[1]) < 60), left = (q) => P.length > 1 && (near(q) || (q[0] > mid && q[0] - Math.min(...P.map((z) => z[0])) > 300));
+    const P = pins.map((x) => at[x.id]), mid = P.reduce((n, q) => n + q[0], 0) / P.length, near = (q) => P.some((z) => z[0] > q[0] && (z[0] - q[0] < 50 && Math.abs(z[1] - q[1]) < 60 || z[0] - q[0] < 200 && Math.abs(z[1] - q[1]) < 35)), left = (q) => P.length > 1 && (near(q) || (q[0] > mid && q[0] - Math.min(...P.map((z) => z[0])) > 300));
     const span = Math.max(...P.map((q) => q[0])) - Math.min(...P.map((q) => q[0])), size = Math.max(1, (span + 320) / (tall ? 520 : 1000)); // pins stay readable on a wide map
     let x = Math.min(...P.map((q) => q[0] - (left(q) ? 260 : 60) * size)), y = Math.min(...P.map((q) => q[1])) - 200, w = Math.max(...P.map((q) => q[0] + (left(q) ? 60 : 260) * size)) - x, h = Math.max(...P.map((q) => q[1])) + 110 - y;
     const least = tall ? 560 : 760; if (w < least) { x -= (least - w) / 2; w = least; }
