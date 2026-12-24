@@ -16,6 +16,7 @@ function question(where, q, texts, extra = '') {
   for (const v of ['steady', 'full']) {
     const all = texts.flatMap((T) => sents(T, v));
     for (const g of q.proof || []) { const hit = all.filter((s) => g.some((x) => norm(s).includes(norm(x)))); if (!hit.length) bad.push(`${where} (${v}): no line matches ${JSON.stringify(g)}`); else if (hit.length > 3) bad.push(`${where} (${v}): ${hit.length} lines match ${JSON.stringify(g)}`); }
+    if (q.opts && q.proof?.length === 2) { const [A, B] = q.proof.map((g) => all.filter((s) => g.some((x) => norm(s).includes(norm(x))))); if (A.length === 1 && B.length === 1 && A[0] === B[0]) bad.push(`${where} (${v}): both proofs are in the same line`); }
     for (const m of (q.ask + extra).matchAll(/“(.+?)”/g)) { const w = norm(m[1]).replace(/[.,!?…]$/, ''); if (!norm(all.join(' ')).includes(w)) bad.push(`${where} (${v}): quote not in the text: ${m[1]}`); }
   }
 }

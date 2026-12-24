@@ -72,6 +72,9 @@
     basson: { skin: '#f0c9a8', hair: '#c9cdd2', style: 'bald', coat: '#50688a', trim: '#dce8ec', x: ['specs', 'tash'] },
     waiter: { skin: '#a5714a', hair: '#1d1a1a', style: 'curl', coat: '#1b3550', trim: '#fff', x: [] },
     thandi: { skin: '#a86f48', hair: '#1c1512', style: 'curl', coat: '#527a35', trim: '#f6dca0', x: ['flower'] },
+    wayne: { skin: '#e2b48c', hair: '#8a5a2f', style: 'short', coat: '#77a648', trim: '#f0e4c4', x: ['cap'] },
+    cafeowner: { skin: '#c98d5e', hair: '#2b1b14', style: 'bun', coat: '#2f8f7a', trim: '#fff', x: ['pearls'] },
+    moira: { skin: '#9a6240', hair: '#8b939b', style: 'bob', coat: '#1f8a8a', trim: '#f6b93b', x: ['stripes'] },
     clerk: { skin: '#c68a5c', hair: '#2b1b14', style: 'bun', coat: '#a8432a', trim: '#f3b98a', x: ['flower'] },
     ruth: { skin: '#7a4a2c', hair: '#8b939b', style: 'afro', coat: '#4a4585', trim: '#8d86c9', x: ['specs'] },
     librarian: { skin: '#e9bd98', hair: '#77808a', style: 'short', coat: '#527a35', trim: '#dbe6ae', x: ['specs'] },
@@ -114,6 +117,8 @@
     kraai: ['Kraaifontein', 'cape', 18.72, -33.85], boulders: ['Boulders Beach', 'cape', 18.452, -34.197], muizen: ['Muizenberg', 'cape', 18.47, -34.105], fishhoek: ['Fish Hoek', 'cape', 18.43, -34.137],
     gallery: ['Cape Town', 'cape', 18.42, -33.92], paarl2: ['Paarl', 'cape', 18.97, -33.73], somerset: ['Somerset West', 'cape', 18.85, -34.08], gordons: ['Gordon’s Bay', 'cape', 18.87, -34.155], fransch2: ['Franschhoek', 'cape', 19.12, -33.91], tulbagh: ['Tulbagh', 'cape', 19.14, -33.285],
     constantia: ['Constantia', 'cape', 18.42, -34.03], kirsten: ['Kirstenbosch', 'cape', 18.432, -33.988], company: ['Company’s Garden', 'cape', 18.417, -33.928], boschen: ['Boschendal', 'cape', 18.975, -33.875],
+    speech: ['Cape Town', 'cape', 18.42, -33.92], point2: ['Cape Point', 'cape', 18.49, -34.35], greenpoint: ['Green Point', 'cape', 18.401, -33.901], slangkop: ['Slangkop', 'cape', 18.319, -34.149], kommetjie: ['Kommetjie', 'cape', 18.33, -34.14], llandudno: ['Llandudno', 'cape', 18.343, -34.007],
+    noordhoek: ['Noordhoek', 'cape', 18.375, -34.1], houtbay: ['Hout Bay', 'cape', 18.35, -34.045], kalkbay: ['Kalk Bay', 'cape', 18.449, -34.128], gordonsbay: ['Gordon’s Bay', 'cape', 18.87, -34.155],
     maps: ['Singapore', 'singapore', 103.85, 1.295], ubin: ['Pulau Ubin', 'singapore', 103.965, 1.412], coney: ['Coney Island', 'singapore', 103.922, 1.409], stjohn: ['St John’s Island', 'singapore', 103.85, 1.22], pinang: ['Tanjung Pinang', 'singapore', 104.45, 0.93], uban: ['Tanjung Uban', 'singapore', 104.22, 1.07], penyengat: ['Penyengat', 'singapore', 104.41, 0.93], senja: ['Pulau Senja', 'singapore', 103.62, 1.13], kosong: ['Pulau Kosong', 'singapore', 104.2, 1.27], dua: ['Pulau Dua', 'singapore', 103.72, 1.15] })) { const m = MAPS[map]; PLACES[id] = [name, Math.round((lon - m.lon) * m.kx), Math.round((m.lat - lat) * m.ky), map]; }
   const arc = ([x, y], [u, v]) => `M${x} ${y}Q${(x + u) / 2} ${Math.min(y, v) - Math.min(90, 30 + Math.hypot(u - x, v - y) / 5)} ${u} ${v}`;
   const pin = (n, [x, y], { on, left, size }) => `<g class="pin${on ? ' on' : ''}" transform="translate(${x * (1 - size)} ${y * (1 - size)}) scale(${size})">${p(`M${x} ${y}C${x - 16} ${y - 20} ${x - 14} ${y - 40} ${x} ${y - 40}S${x + 16} ${y - 20} ${x} ${y}z`, on ? '#f6b93b' : '#dce8ec')}${c(x, y - 27, 6, INK)}<text x="${x + (left ? -20 : 20)}" y="${y - 18}" text-anchor="${left ? 'end' : 'start'}">${n}</text></g>`;
