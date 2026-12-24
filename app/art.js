@@ -47,6 +47,9 @@
     bee: { skin: '#e9c19a', hair: '#c9cdd2', style: 'bun', coat: '#c0563f', trim: '#f6dca0', x: ['flower'] },
     daniel: { skin: '#b87f55', hair: '#2a1d18', style: 'curl', coat: '#2f6f73', trim: '#dce8ec', x: ['tash'] },
     boon: { skin: '#e3b286', hair: '#23242b', style: 'short', coat: '#3f6fa8', trim: '#fff', x: ['stripes'] },
+    mei: { skin: '#eec39c', hair: '#2b2026', style: 'plaits', coat: '#b5473c', trim: '#f6dca0', x: [] },
+    yusuf: { skin: '#9a6240', hair: '#6d6a68', style: 'short', coat: '#2c6e8f', trim: '#f0a35e', x: ['cap'] },
+    ravi: { skin: '#6f452c', hair: '#c4c8cc', style: 'short', coat: '#4f7d46', trim: '#dbe6ae', x: ['specs', 'tash'] },
     clerk: { skin: '#c68a5c', hair: '#2b1b14', style: 'bun', coat: '#a8432a', trim: '#f3b98a', x: ['flower'] },
     ruth: { skin: '#7a4a2c', hair: '#8b939b', style: 'afro', coat: '#4a4585', trim: '#8d86c9', x: ['specs'] },
     librarian: { skin: '#e9bd98', hair: '#77808a', style: 'short', coat: '#527a35', trim: '#dbe6ae', x: ['specs'] },
@@ -76,7 +79,8 @@
   /* ---------- map ---------- */
   window.PLACES = { wellington: ['Wellington', 483, 542], valparaiso: ['Valparaíso', 861, 503], greenwich: ['Greenwich', 1100, 106], port: ['Port Chalmers', 462, 570], sf: ['San Francisco', 692, 170], hobart: ['Hobart', 391, 549], singapore: ['Singapore', 246, 341], paris: ['Paris', 1112, 124], liverpool: ['Liverpool', 1086, 92], dundee: ['Dundee', 1090, 72] };
   // Places on a close-up map: id: [name, map, longitude, latitude]
-  for (const [id, [name, map, lon, lat]] of Object.entries({ sg: ['Singapore', 'straits', 103.85, 1.29], melaka: ['Melaka', 'straits', 102.25, 2.19], muar: ['Muar', 'straits', 102.57, 2.04], kuantan: ['Kuantan', 'straits', 103.33, 3.81], penang: ['Penang', 'straits', 100.33, 5.41], langkawi: ['Langkawi', 'straits', 99.8, 6.35], pangkor: ['Pangkor', 'straits', 100.56, 4.22], kl: ['Kuala Lumpur', 'straits', 101.69, 3.14], ipoh: ['Ipoh', 'straits', 101.08, 4.6] })) { const m = MAPS[map]; PLACES[id] = [name, Math.round((lon - m.lon) * m.kx), Math.round((m.lat - lat) * m.ky), map]; }
+  for (const [id, [name, map, lon, lat]] of Object.entries({ sg: ['Singapore', 'straits', 103.85, 1.29], melaka: ['Melaka', 'straits', 102.25, 2.19], muar: ['Muar', 'straits', 102.57, 2.04], kuantan: ['Kuantan', 'straits', 103.33, 3.81], penang: ['Penang', 'straits', 100.33, 5.41], langkawi: ['Langkawi', 'straits', 99.8, 6.35], pangkor: ['Pangkor', 'straits', 100.56, 4.22], kl: ['Kuala Lumpur', 'straits', 101.69, 3.14], ipoh: ['Ipoh', 'straits', 101.08, 4.6],
+    glasshouse: ['Singapore', 'singapore', 103.82, 1.315], jb: ['Johor Bahru', 'singapore', 103.76, 1.465], sentosa: ['Sentosa', 'singapore', 103.83, 1.25], batam: ['Batam', 'singapore', 104.02, 1.13], bintan: ['Bintan', 'singapore', 104.45, 1.08], karimun: ['Karimun', 'singapore', 103.4, 1.03], changi: ['Changi', 'singapore', 103.99, 1.35], jurong: ['Jurong', 'singapore', 103.7, 1.335], kranji: ['Kranji', 'singapore', 103.75, 1.43] })) { const m = MAPS[map]; PLACES[id] = [name, Math.round((lon - m.lon) * m.kx), Math.round((m.lat - lat) * m.ky), map]; }
   const arc = ([x, y], [u, v]) => `M${x} ${y}Q${(x + u) / 2} ${Math.min(y, v) - Math.min(90, 30 + Math.hypot(u - x, v - y) / 5)} ${u} ${v}`;
   const pin = (n, [x, y], { on, left }) => `<g class="pin${on ? ' on' : ''}">${p(`M${x} ${y}C${x - 16} ${y - 20} ${x - 14} ${y - 40} ${x} ${y - 40}S${x + 16} ${y - 20} ${x} ${y}z`, on ? '#f6b93b' : '#dce8ec')}${c(x, y - 27, 6, INK)}<text x="${x + (left ? -20 : 20)}" y="${y - 18}" text-anchor="${left ? 'end' : 'start'}">${n}</text></g>`;
   /* The map is fitted to its pins, whatever the shape of the screen. `beside` leaves room for the case folders.
