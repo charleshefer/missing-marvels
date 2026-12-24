@@ -50,6 +50,13 @@
     mei: { skin: '#eec39c', hair: '#2b2026', style: 'plaits', coat: '#b5473c', trim: '#f6dca0', x: [] },
     yusuf: { skin: '#9a6240', hair: '#6d6a68', style: 'short', coat: '#2c6e8f', trim: '#f0a35e', x: ['cap'] },
     ravi: { skin: '#6f452c', hair: '#c4c8cc', style: 'short', coat: '#4f7d46', trim: '#dbe6ae', x: ['specs', 'tash'] },
+    ditto: { skin: '#d9a273', hair: '#2a2a33', style: 'bob', coat: '#2a2a33', trim: '#f6b93b', x: ['stripes'] },
+    goh: { skin: '#e6bb8f', hair: '#9aa0a6', style: 'bald', coat: '#8a5a2f', trim: '#f0e4c4', x: [] },
+    innkeeper: { skin: '#a86f48', hair: '#1f1a1a', style: 'bun', coat: '#5b7f3f', trim: '#f6dca0', x: ['flower'] },
+    kwan: { skin: '#ecc095', hair: '#1f1d24', style: 'short', coat: '#d1495b', trim: '#fff', x: ['scarf'] },
+    rosni: { skin: '#c08a5e', hair: '#4a4f58', style: 'bob', coat: '#d98a2b', trim: '#fff', x: ['pearls'] },
+    clerk5: { skin: '#a5714a', hair: '#1d1a1a', style: 'short', coat: '#3a3f5c', trim: '#f6b93b', x: ['specs'] },
+    nurul: { skin: '#b57d52', hair: '#1c1715', style: 'plaits', coat: '#2f8f7a', trim: '#f6dca0', x: [] },
     clerk: { skin: '#c68a5c', hair: '#2b1b14', style: 'bun', coat: '#a8432a', trim: '#f3b98a', x: ['flower'] },
     ruth: { skin: '#7a4a2c', hair: '#8b939b', style: 'afro', coat: '#4a4585', trim: '#8d86c9', x: ['specs'] },
     librarian: { skin: '#e9bd98', hair: '#77808a', style: 'short', coat: '#527a35', trim: '#dbe6ae', x: ['specs'] },
@@ -80,23 +87,26 @@
   window.PLACES = { wellington: ['Wellington', 483, 542], valparaiso: ['Valparaíso', 861, 503], greenwich: ['Greenwich', 1100, 106], port: ['Port Chalmers', 462, 570], sf: ['San Francisco', 692, 170], hobart: ['Hobart', 391, 549], singapore: ['Singapore', 246, 341], paris: ['Paris', 1112, 124], liverpool: ['Liverpool', 1086, 92], dundee: ['Dundee', 1090, 72] };
   // Places on a close-up map: id: [name, map, longitude, latitude]
   for (const [id, [name, map, lon, lat]] of Object.entries({ sg: ['Singapore', 'straits', 103.85, 1.29], melaka: ['Melaka', 'straits', 102.25, 2.19], muar: ['Muar', 'straits', 102.57, 2.04], kuantan: ['Kuantan', 'straits', 103.33, 3.81], penang: ['Penang', 'straits', 100.33, 5.41], langkawi: ['Langkawi', 'straits', 99.8, 6.35], pangkor: ['Pangkor', 'straits', 100.56, 4.22], kl: ['Kuala Lumpur', 'straits', 101.69, 3.14], ipoh: ['Ipoh', 'straits', 101.08, 4.6],
-    glasshouse: ['Singapore', 'singapore', 103.82, 1.315], jb: ['Johor Bahru', 'singapore', 103.76, 1.465], sentosa: ['Sentosa', 'singapore', 103.83, 1.25], batam: ['Batam', 'singapore', 104.02, 1.13], bintan: ['Bintan', 'singapore', 104.45, 1.08], karimun: ['Karimun', 'singapore', 103.4, 1.03], changi: ['Changi', 'singapore', 103.99, 1.35], jurong: ['Jurong', 'singapore', 103.7, 1.335], kranji: ['Kranji', 'singapore', 103.75, 1.43] })) { const m = MAPS[map]; PLACES[id] = [name, Math.round((lon - m.lon) * m.kx), Math.round((m.lat - lat) * m.ky), map]; }
+    glasshouse: ['Singapore', 'singapore', 103.82, 1.315], jb: ['Johor Bahru', 'singapore', 103.76, 1.465], sentosa: ['Sentosa', 'singapore', 103.83, 1.25], batam: ['Batam', 'singapore', 104.02, 1.13], bintan: ['Bintan', 'singapore', 104.45, 1.08], karimun: ['Karimun', 'singapore', 103.4, 1.03], changi: ['Changi', 'singapore', 103.99, 1.35], jurong: ['Jurong', 'singapore', 103.7, 1.335], kranji: ['Kranji', 'singapore', 103.75, 1.43],
+    kallang: ['Kallang', 'singapore', 103.87, 1.305], kusu: ['Kusu Island', 'singapore', 103.86, 1.223], hantu: ['Pulau Hantu', 'singapore', 103.75, 1.226], kukup: ['Kukup', 'singapore', 103.45, 1.325], desaru: ['Desaru', 'singapore', 104.25, 1.55], kota: ['Kota Tinggi', 'singapore', 103.9, 1.73], panjang: ['Pasir Panjang', 'singapore', 103.78, 1.28], ris: ['Pasir Ris', 'singapore', 103.95, 1.375], pagar: ['Tanjong Pagar', 'singapore', 103.845, 1.273],
+    maps: ['Singapore', 'singapore', 103.85, 1.295], ubin: ['Pulau Ubin', 'singapore', 103.965, 1.412], coney: ['Coney Island', 'singapore', 103.922, 1.409], stjohn: ['St John’s Island', 'singapore', 103.85, 1.22], pinang: ['Tanjung Pinang', 'singapore', 104.45, 0.93], uban: ['Tanjung Uban', 'singapore', 104.22, 1.07], penyengat: ['Penyengat', 'singapore', 104.41, 0.93], senja: ['Pulau Senja', 'singapore', 103.62, 1.13], kosong: ['Pulau Kosong', 'singapore', 104.2, 1.27], dua: ['Pulau Dua', 'singapore', 103.72, 1.15] })) { const m = MAPS[map]; PLACES[id] = [name, Math.round((lon - m.lon) * m.kx), Math.round((m.lat - lat) * m.ky), map]; }
   const arc = ([x, y], [u, v]) => `M${x} ${y}Q${(x + u) / 2} ${Math.min(y, v) - Math.min(90, 30 + Math.hypot(u - x, v - y) / 5)} ${u} ${v}`;
-  const pin = (n, [x, y], { on, left }) => `<g class="pin${on ? ' on' : ''}">${p(`M${x} ${y}C${x - 16} ${y - 20} ${x - 14} ${y - 40} ${x} ${y - 40}S${x + 16} ${y - 20} ${x} ${y}z`, on ? '#f6b93b' : '#dce8ec')}${c(x, y - 27, 6, INK)}<text x="${x + (left ? -20 : 20)}" y="${y - 18}" text-anchor="${left ? 'end' : 'start'}">${n}</text></g>`;
+  const pin = (n, [x, y], { on, left, size }) => `<g class="pin${on ? ' on' : ''}" transform="translate(${x * (1 - size)} ${y * (1 - size)}) scale(${size})">${p(`M${x} ${y}C${x - 16} ${y - 20} ${x - 14} ${y - 40} ${x} ${y - 40}S${x + 16} ${y - 20} ${x} ${y}z`, on ? '#f6b93b' : '#dce8ec')}${c(x, y - 27, 6, INK)}<text x="${x + (left ? -20 : 20)}" y="${y - 18}" text-anchor="${left ? 'end' : 'start'}">${n}</text></g>`;
   /* The map is fitted to its pins, whatever the shape of the screen. `beside` leaves room for the case folders.
      On the world map a route goes the short way round, so a place can be drawn one world to the left or right. */
   window.worldSVG = ({ route = [], pins = [], beside } = {}) => {
     const local = MAPS[PLACES[pins[0].id][3]], tall = matchMedia('(orientation: portrait)').matches, at = {};
     let last = null;
     for (const id of [...route, ...pins.map((x) => x.id)]) { if (at[id]) { last = at[id]; continue; } let [, x, y] = PLACES[id]; if (!local && last) for (const o of [-1200, 1200]) if (Math.abs(x + o - last[0]) + 200 < Math.abs(x - last[0])) { x += o; break; } last = at[id] = [x, y]; }
-    const P = pins.map((x) => at[x.id]), mid = P.reduce((n, q) => n + q[0], 0) / P.length, left = (q) => P.length > 1 && q[0] > mid && q[0] - Math.min(...P.map((z) => z[0])) > 300;
-    let x = Math.min(...P.map((q) => q[0] - (left(q) ? 260 : 60))), y = Math.min(...P.map((q) => q[1])) - 200, w = Math.max(...P.map((q) => q[0] + (left(q) ? 60 : 260))) - x, h = Math.max(...P.map((q) => q[1])) + 110 - y;
+    const P = pins.map((x) => at[x.id]), mid = P.reduce((n, q) => n + q[0], 0) / P.length, near = (q) => P.some((z) => z[0] > q[0] && z[0] - q[0] < 50 && Math.abs(z[1] - q[1]) < 60), left = (q) => P.length > 1 && (near(q) || (q[0] > mid && q[0] - Math.min(...P.map((z) => z[0])) > 300));
+    const span = Math.max(...P.map((q) => q[0])) - Math.min(...P.map((q) => q[0])), size = Math.max(1, (span + 320) / (tall ? 520 : 1000)); // pins stay readable on a wide map
+    let x = Math.min(...P.map((q) => q[0] - (left(q) ? 260 : 60) * size)), y = Math.min(...P.map((q) => q[1])) - 200, w = Math.max(...P.map((q) => q[0] + (left(q) ? 60 : 260) * size)) - x, h = Math.max(...P.map((q) => q[1])) + 110 - y;
     const least = tall ? 560 : 760; if (w < least) { x -= (least - w) / 2; w = least; }
     if (beside) { const share = tall ? .3 : .22, more = w / (1 - share) - w; x -= more; w += more; }
-    const lines = route.slice(1).map((b, i) => l(arc(at[route[i]], at[b]), '#f6b93b', 4, `stroke-dasharray="2 12"${i === route.length - 2 ? ' class="fly"' : ''}`)).join('');
+    const lines = route.slice(1).map((b, i) => l(arc(at[route[i]], at[b]), '#f6b93b', 4 * size, `stroke-dasharray="${2 * size} ${12 * size}"${i === route.length - 2 ? ' class="fly"' : ''}`)).join('');
     const land = (o) => `<path${o ? ` transform="translate(${o} 0)"` : ''} d="${local ? local.land : LAND}" fill="#5f8f6a" stroke="#4b7756" stroke-width="2" stroke-linejoin="round"/>`;
     const grid = [-440, -300, -160, -20, 120, 260, 400, 540, 680, 820, 960].map((v) => l(`M-1200 ${v}H2400`, '#24506a', 1.5)).join('') + [...Array(18)].map((_, i) => l(`M${i * 200 - 1100} -1200V2400`, '#24506a', 1.5)).join('');
-    return `<svg class="map" viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-2400" y="-2400" width="6000" height="6000" fill="#1a4259"/>${grid}${local ? land(0) : [-1200, 0, 1200].map(land).join('')}${lines}${pins.map((q) => pin(PLACES[q.id][0], at[q.id], { on: q.on, left: left(at[q.id]) })).join('')}</svg>`;
+    return `<svg class="map" viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-2400" y="-2400" width="6000" height="6000" fill="#1a4259"/>${grid}${local ? land(0) : [-1200, 0, 1200].map(land).join('')}${lines}${pins.map((q) => pin(PLACES[q.id][0], at[q.id], { on: q.on, left: left(at[q.id]), size })).join('')}</svg>`;
   };
 
   /* ---------- lenses ---------- */
