@@ -60,6 +60,9 @@
     dube: { skin: '#5f3d28', hair: '#b9bec4', style: 'short', coat: '#d98a2b', trim: '#fff', x: ['cap', 'tash'] },
     levin: { skin: '#efc7a4', hair: '#6b4a34', style: 'curl', coat: '#50688a', trim: '#f0e4c4', x: ['specs', 'pearls'] },
     lerato: { skin: '#74492f', hair: '#1c1512', style: 'afro', coat: '#d1495b', trim: '#f6b93b', x: ['stripes'] },
+    thabo: { skin: '#5a3a26', hair: '#1c1512', style: 'short', coat: '#4f7d46', trim: '#dbe6ae', x: ['scarf'] },
+    fortuin: { skin: '#b07a50', hair: '#8b939b', style: 'bun', coat: '#6b3f6f', trim: '#f6dca0', x: ['specs', 'pearls'] },
+    zanele: { skin: '#6f452c', hair: '#1c1512', style: 'plaits', coat: '#f1f6f7', trim: '#2fa396', x: ['specs'] },
     clerk: { skin: '#c68a5c', hair: '#2b1b14', style: 'bun', coat: '#a8432a', trim: '#f3b98a', x: ['flower'] },
     ruth: { skin: '#7a4a2c', hair: '#8b939b', style: 'afro', coat: '#4a4585', trim: '#8d86c9', x: ['specs'] },
     librarian: { skin: '#e9bd98', hair: '#77808a', style: 'short', coat: '#527a35', trim: '#dbe6ae', x: ['specs'] },
@@ -94,6 +97,8 @@
     kallang: ['Kallang', 'singapore', 103.87, 1.305], kusu: ['Kusu Island', 'singapore', 103.86, 1.223], hantu: ['Pulau Hantu', 'singapore', 103.75, 1.226], kukup: ['Kukup', 'singapore', 103.45, 1.325], desaru: ['Desaru', 'singapore', 104.25, 1.55], kota: ['Kota Tinggi', 'singapore', 103.9, 1.73], panjang: ['Pasir Panjang', 'singapore', 103.78, 1.28], ris: ['Pasir Ris', 'singapore', 103.95, 1.375], pagar: ['Tanjong Pagar', 'singapore', 103.845, 1.273],
     sport: ['Johannesburg', 'gauteng', 28.045, -26.2], pretoria: ['Pretoria', 'gauteng', 28.19, -25.75], magalies: ['Magaliesburg', 'gauteng', 27.55, -26.0], heidelberg: ['Heidelberg', 'gauteng', 28.36, -26.5], cullinan: ['Cullinan', 'gauteng', 28.52, -25.67],
     modder: ['Modderfontein', 'gauteng', 28.17, -26.08], harties: ['Hartbeespoort', 'gauteng', 27.87, -25.72], orlando: ['Orlando, Soweto', 'gauteng', 27.92, -26.25], alex: ['Alexandra', 'gauteng', 28.1, -26.1], vereen: ['Vereeniging', 'gauteng', 27.93, -26.67],
+    photos: ['Johannesburg', 'gauteng', 28.045, -26.2], sterk: ['Sterkfontein', 'gauteng', 27.73, -26.02], carleton: ['Carletonville', 'gauteng', 27.4, -26.36], pilanes: ['Pilanesberg', 'gauteng', 27.1, -25.25], benoni: ['Benoni', 'gauteng', 28.32, -26.19],
+    springs: ['Springs', 'gauteng', 28.44, -26.25], boksburg: ['Boksburg', 'gauteng', 28.26, -26.21], rusten: ['Rustenburg', 'gauteng', 27.24, -25.67],
     maps: ['Singapore', 'singapore', 103.85, 1.295], ubin: ['Pulau Ubin', 'singapore', 103.965, 1.412], coney: ['Coney Island', 'singapore', 103.922, 1.409], stjohn: ['St John’s Island', 'singapore', 103.85, 1.22], pinang: ['Tanjung Pinang', 'singapore', 104.45, 0.93], uban: ['Tanjung Uban', 'singapore', 104.22, 1.07], penyengat: ['Penyengat', 'singapore', 104.41, 0.93], senja: ['Pulau Senja', 'singapore', 103.62, 1.13], kosong: ['Pulau Kosong', 'singapore', 104.2, 1.27], dua: ['Pulau Dua', 'singapore', 103.72, 1.15] })) { const m = MAPS[map]; PLACES[id] = [name, Math.round((lon - m.lon) * m.kx), Math.round((m.lat - lat) * m.ky), map]; }
   const arc = ([x, y], [u, v]) => `M${x} ${y}Q${(x + u) / 2} ${Math.min(y, v) - Math.min(90, 30 + Math.hypot(u - x, v - y) / 5)} ${u} ${v}`;
   const pin = (n, [x, y], { on, left, size }) => `<g class="pin${on ? ' on' : ''}" transform="translate(${x * (1 - size)} ${y * (1 - size)}) scale(${size})">${p(`M${x} ${y}C${x - 16} ${y - 20} ${x - 14} ${y - 40} ${x} ${y - 40}S${x + 16} ${y - 20} ${x} ${y}z`, on ? '#f6b93b' : '#dce8ec')}${c(x, y - 27, 6, INK)}<text x="${x + (left ? -20 : 20)}" y="${y - 18}" text-anchor="${left ? 'end' : 'start'}">${n}</text></g>`;
