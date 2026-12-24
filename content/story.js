@@ -28,5 +28,20 @@ window.CHAPTERS = [
     ['pip', 'happy', "{name}! There's a wet green coat on the hook by the door! It wasn't there this morning!"],
     ['chief', 'oops', "And the report is gone from my pile."],
     ['pip', 'oops', "There's a note. “I waited nine years for someone to read this. I think I have found them. The next label is much worse. O.F.”"],
-    ['chief', 'calm', "Get your hat, {name}. There will be another case."]] }
+    ['chief', 'calm', "Get your hat, {name}. There will be another case."]] },
+  { title: 'The drawer that will not shut', when: (S) => S.cases.c7?.done, lines: [
+    ['pip', 'calm', "{name}, you know your bottom drawer? The one that I got open? Now it won't shut."],
+    ['chief', 'calm', "It has always been a difficult drawer."],
+    ['pip', 'calm', "Exhibit B keeps sitting on it. He taps it with his beak, and then he looks at the Chief."],
+    ['kea', 'oops', "Kraa."],
+    ['chief', 'calm', "He wants a biscuit, Pip."]] },
+  { title: 'Page thirty-one', when: (S) => S.cases.c13?.done, lines: [
+    ['pip', 'oops', "The Chief has been standing at the window for an hour. I made her some tea. She said, “Milk, and no sugar.” Then she went a funny colour."],
+    ['pip', 'calm', "And Exhibit B has gone. His perch is empty. There's nothing left but a feather, and half of the doormat. It was a rubber doormat."],
+    ['chief', 'calm', "He'll come back. He only ever goes when he has something to do."]] },
+  { title: 'Two desks', when: (S) => S.cases.c15?.done, lines: [
+    ['ondine', 'happy', "Good morning, {name}. I'm not used to knocking. Do I knock?"],
+    ['pip', 'happy', "We've got a new sign! “The Bureau of Missing Marvels. We Read to the End.” I put it up! It's straight! I CHECKED!"],
+    ['chief', 'calm', "Any case that you have solved is still in the cabinet. A good reader finds something new the second time."],
+    ['kea', 'happy', "Kraa."]] }
 ];
