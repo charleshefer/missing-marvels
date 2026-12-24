@@ -24,7 +24,7 @@ There is no framework and nothing to install. Node is needed only for the two to
 
 | Folder | What is in it |
 | --- | --- |
-| `content/` | The opening check, the training, the case and the story |
+| `content/` | The opening check, the training and its tests, one file for each case, and the story |
 | `app/` | The screens, drawings, saved game and report |
 | `shared/` | Fonts, icons and colours |
 | `curriculum/` | The official wording behind each skill |
@@ -40,6 +40,8 @@ The first checks that every question has a right answer, evidence that exists in
 
 To try it on a computer, run `python3 -m http.server` in this folder and open the address it prints.
 
+To add a case, copy the shape of `content/case2.js`, load the new file in `index.html`, and add its cities to `PLACES` in `app/art.js`. Saved games must keep working, so never change the id or the number of steps in a case that has been published.
+
 ## Credits
 
-The map outline is from [Natural Earth](https://www.naturalearthdata.com/), which is in the public domain. The fonts are under the SIL Open Font License; the licences are in `shared/`.
+The map outlines are from [Natural Earth](https://www.naturalearthdata.com/), which is in the public domain. The fonts are under the SIL Open Font License; the licences are in `shared/`.

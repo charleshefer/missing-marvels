@@ -1,5 +1,5 @@
 'use strict';
-const WHO = { chief: 'Chief Moana Tait', pip: 'Pip Okafor', kea: 'Exhibit B', ondine: 'Ondine Farthing', gloria: 'Gloria Spin', hush: 'Barnaby Hush', kipper: 'Kipper Redding', waffle: 'Lord Ambrose Waffle', polly: 'Doctor Polly Syllable', rhys: 'Rhys Verse', paige: 'Paige Turner', dit: 'Dit (or Ditto)', clerk: 'Inés Rojas', ruth: 'Ruth Clarke', librarian: 'The librarian', conductor: 'A helpful local', gardener: 'The head gardener', fortune: 'Madame Thursday' };
+const WHO = { chief: 'Chief Moana Tait', pip: 'Pip Okafor', kea: 'Exhibit B', ondine: 'Ondine Farthing', gloria: 'Gloria Spin', hush: 'Barnaby Hush', kipper: 'Kipper Redding', waffle: 'Lord Ambrose Waffle', polly: 'Doctor Polly Syllable', rhys: 'Rhys Verse', paige: 'Paige Turner', dit: 'Dit (or Ditto)', devi: 'Miss Devi', bee: 'Auntie Bee', daniel: 'Daniel Pereira', boon: 'Boon Lim', clerk: 'Inés Rojas', ruth: 'Ruth Clarke', librarian: 'The librarian', conductor: 'A helpful local', gardener: 'The head gardener', fortune: 'Madame Thursday' };
 let screen = 'map';
 STORE.onChange = (state) => { S = Object.assign(fresh(), state); $('#layer').innerHTML = ''; showMap(); toast('Picked up from your other window'); };
 function render(html, name) { screen = name; R = null; $('#screen').innerHTML = html; }
@@ -18,20 +18,29 @@ function showStart() {
   $('form').onsubmit = (e) => { e.preventDefault(); S.name = $('#nm').value.trim(); save(); showMap(); };
   $('#nm').focus();
 }
+const solvedCase = (c) => !!S.cases[c.id]?.done;
+function folder(k) { // cases open in order, because the story builds
+  const s = S.cases[k.id], ready = S.checkDone && CASES.slice(0, k.n - 1).every(solvedCase);
+  return `<button class="folder" data-do="case" data-id="${k.id}" ${ready || s ? '' : 'disabled'}><small>Case ${k.n}, ${esc(k.where)}</small><b>${esc(k.title)}</b><span>${s?.done ? 'Solved. Read it again?' : s?.i ? 'Open' : ready ? 'New' : S.checkDone ? `After Case ${k.n - 1}` : 'After your first job'}</span></button>`;
+}
+function showCases() {
+  render(topbar('Case files') + `<div class="scroll"><div class="wrap"><div class="files">${CASES.map(folder).join('')}</div></div></div>`, 'cases');
+}
 function showMap() {
   $('#layer').innerHTML = '';
-  const n = nextStep(), c = S.cases.c1, route = c?.route || [], here = route.at(-1) || 'wellington', lit = SKILLS.reduce((k, s) => k + levelOf(s.id), 0);
+  const n = nextStep(), c = CASES.find((x) => S.cases[x.id]?.i && !S.cases[x.id].done) || CASES.findLast((x) => S.cases[x.id]?.done) || CASES[0], route = S.cases[c.id]?.route || [], here = route.at(-1) || c.start, lit = SKILLS.reduce((k, s) => k + levelOf(s.id), 0);
+  const open = CASES.find((x) => !solvedCase(x)), solved = CASES.filter(solvedCase).length;
   const act = (x) => `data-do="${x.go}" data-id="${x.id || ''}"`;
-  render(`<div class="world">${worldSVG({ route, pins: [...new Set(['wellington', ...route])].map((id) => ({ id, on: id === here })) })}</div>` + topbar('', false, '<button class="btn quiet" data-go="lenses">Lenses</button><button class="btn quiet" data-go="story">Story</button><button class="btn quiet" data-go="desk">Desk</button><button class="btn quiet" data-go="gate">Grown-ups</button>')
+  render(`<div class="world">${worldSVG({ route, pins: [...new Set([c.start, ...route])].map((id) => ({ id, on: id === here })), beside: 300 })}</div>` + topbar('', false, '<button class="btn quiet" data-go="lenses">Lenses</button><button class="btn quiet" data-go="story">Story</button><button class="btn quiet" data-go="desk">Desk</button><button class="btn quiet" data-go="gate">Grown-ups</button>')
     + `<button class="lenscount" data-go="lenses" aria-label="Lenses, ${lit} of ${SKILLS.length * TOP} polished">${SKILLS.map((s) => lensSVG(stateOf(s.id))).join('')}</button>`
-    + `<div class="folders">${CASES.map((k) => { const s = S.cases[k.id]; return `<button class="folder" data-do="case" data-id="${k.id}" ${S.checkDone ? '' : 'disabled'}><small>Case ${k.n}</small><b>${esc(k.title)}</b><span>${s?.done ? 'Solved. Read it again?' : s?.i ? 'Open' : S.checkDone ? 'New' : 'After your first job'}</span></button>`; }).join('')}<div class="folder shut"><small>Case 2</small><b>Not written up yet</b><span>The Chief is looking for a pen</span></div></div>`
+    + `<div class="folders">${open ? folder(open) : ''}${solved ? `<button class="folder done" data-go="cases"><b>Solved cases</b><span>${solved === 1 ? 'One' : solved} so far. Read ${solved === 1 ? 'it' : 'them'} again?</span></button>` : ''}${open ? '' : `<div class="folder shut"><span>Case ${CASES.length + 1} is still being written. It will appear here when it is ready.</span></div>`}</div>`
     + `<div class="guide">${personSVG('pip', { mood: n.mood })}<p>${esc(n.text)}</p>${n.also ? `<button class="btn quiet" ${act(n.also)}>${esc(n.also.button)}</button>` : ''}${n.button ? `<button class="btn" ${act(n)}>${esc(n.button)}</button>` : ''}</div>`, 'map');
   const due = CHAPTERS.findIndex((x, i) => i === S.chapters && x.when(S, share()));
   if (due >= 0) talk(CHAPTERS[due], () => { S.chapters = due + 1; save(); if (screen === 'map') showMap(); });
 }
 function showLenses() {
   const words = { unseen: 'Not tested yet', cloudy: 'Cloudy: ready for a polish', clear: 'Clear', bright: 'As sharp as it gets' };
-  const card = (s) => { const t = TRAINING[s.id], st = stateOf(s.id); return `<div class="lens">${lensSVG(st)}<div><h3>${esc(s.label)}</h3><p>${esc(s.kid)}</p><small>${words[st]}${resting(s.id) && st !== 'bright' ? '. Resting until tomorrow' : ''}</small></div>${S.checkDone && st !== 'bright' ? `<button class="btn quiet" data-do="train" data-id="${s.id}" ${resting(s.id) ? 'disabled' : ''}>${esc(t.title)}</button>` : ''}</div>`; };
+  const card = (s) => { const t = TRAINING[s.id], st = stateOf(s.id); return `<div class="lens">${lensSVG(st)}<div><h3>${esc(s.label)}</h3><p>${esc(s.kid)}</p><small>${resting(s.id) && st !== 'bright' ? 'You can try this one again tomorrow, with new questions' : words[st]}</small></div>${S.checkDone && st !== 'bright' ? `<button class="btn quiet" data-do="train" data-id="${s.id}" ${resting(s.id) ? 'disabled' : ''}>${esc(t.title)}</button>` : ''}</div>`; };
   render(topbar('Your lenses') + `<div class="scroll"><div class="wrap"><p>A detective has eight lenses. Each one helps you see something different on a page.</p><div class="lenses">${SKILLS.map(card).join('')}</div>${S.checkDone ? '' : '<p>Find out who ate the Chief’s lunch, and then you can polish these.</p>'}</div></div>`, 'lenses');
 }
 function showStory() {
@@ -60,11 +69,13 @@ const DO = {
     } });
   },
   train(id) {
-    const t = TRAINING[id], b = levelOf(id) >= 1 ? 'b' : 'a', T = t[b], sk = { skill: id };
+    const t = TRAINING[id], b = levelOf(id) >= 1 ? 'b' : 'a', sk = { skill: id };
     if (levelOf(id) >= TOP) { S.queue = S.queue.filter((x) => x !== id); save(); }
     const kind = needsLesson(id) ? 'full' : 'test', key = `${id}-${b}-${kind}`;
-    const run = S.runs.train?.key === key ? S.runs.train : (S.runs.train = { key, i: 0 });
-    const steps = [...(kind === 'full' ? [{ t: 'teach', title: t.title, steps: t.lesson.steps }, { t: 'q', id: id + '-p', ...sk, texts: ['lesson'], ...t.lesson.q }] : []), { t: 'startTest', host: t.host }, ...T.qs.map((q, i) => ({ t: 'q', mode: 'test', id: `${id}-${b}${i}`, ...sk, texts: ['test'], ...q })), { t: 'result', id }];
+    const lead = kind === 'full' ? 2 : 0, old = S.runs.train;
+    // Carry on with an unfinished test, but never reopen a result that has already been counted.
+    const run = old?.key === key && old.i < lead + 4 ? old : (S.runs.train = { key, i: 0, set: nextSet(id, b) }), set = run.set || 0, T = testsFor(id, b)[set];
+    const steps = [...(kind === 'full' ? [{ t: 'teach', title: t.title, steps: t.lesson.steps }, { t: 'q', id: id + '-p', ...sk, texts: ['lesson'], ...t.lesson.q }] : []), { t: 'startTest', host: t.host }, ...T.qs.map((q, i) => ({ t: 'q', mode: 'test', id: `${id}-${b}${set || ''}${i}`, ...sk, texts: ['test'], ...q })), { t: 'result', id, set }];
     play({ title: t.title, mode: 'practice', texts: { lesson: t.lesson, test: T }, steps, run, end() { S.runs.train = null; save(); showMap(); } });
   }
 };
@@ -82,7 +93,7 @@ function talk(ch, done) {
   draw();
 }
 
-const GO = { map: showMap, lenses: showLenses, story: showStory, desk: showDesk, grown: () => showGrown(), gate: showGate };
+const GO = { map: showMap, cases: showCases, lenses: showLenses, story: showStory, desk: showDesk, grown: () => showGrown(), gate: showGate };
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-go],[data-do],[data-buy],[data-chapter],[data-reset],[data-book],[data-copy],[data-restore],[data-repeat],[data-report]'); if (!b || b.disabled) return;
   const d = b.dataset;

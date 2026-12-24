@@ -174,7 +174,7 @@
     { t: 'q', id: 'c1-4', skill: 'wording', texts: ['note'], ask: "“I have taken nothing that told the truth.” What is the thief hinting?",
       opts: [["The story told about the clock is false"], ["The thief did not really take anything", 'L'], ["The clock is made of cheap plastic", 'G'], ["The Bureau has been telling lies", 'X']],
       proof: [["neither was his clock", "neither, I am sorry to say"]], why: "A clock “tells” the time, and a label “tells” a story. The thief is playing with the word, and says that this clock was not on time at all.", hint: "What does a clock usually “tell”? Now find another line about the clock." },
-    { t: 'notes', id: 'c1-n1', texts: ['statement', 'guard', 'harbour', 'note'], keep: ["The visitor who signed in is left-handed.", "The museum is hiding a clockmaker's report.", "The guard slept, so nobody was watching the clock."], leave: ["The guard was given a cocoa.", "The gift shop is still open.", "Eleven people complained about the horn."] },
+    { t: 'notes', quip: "Those are the ones. I wrote down the cocoa as well. I can't help it.", id: 'c1-n1', texts: ['statement', 'guard', 'harbour', 'note'], keep: ["The visitor who signed in is left-handed.", "The museum is hiding a clockmaker's report.", "The guard slept, so nobody was watching the clock."], leave: ["The guard was given a cocoa.", "The gift shop is still open.", "Eleven people complained about the horn."] },
     { t: 'city', id: 'c1-w1', skill: 'compare', texts: ['note', 'guide1'], ask: "Where does the note say to look?", from: 'wellington', right: 'valparaiso',
       cities: { valparaiso: null,
         sf: [['conductor', 'happy', "Steep hills? Yes. Painted houses? Certainly. Boxes that carry you up the street? You are standing in one."], ['pip', 'happy', "We've done it! And the paradise part?"], ['conductor', 'calm', "Ah. No. We are named after Saint Francis. Lovely man. Not a paradise."], ['pip', 'oops', "Three clues out of four. That's nearly all of them!"], ['pip', 'calm', "…I'll book the tickets back."]],
@@ -202,7 +202,7 @@
     { t: 'q', id: 'c1-9', skill: 'words', texts: ['torn'], ask: "What is a horologist?",
       opts: [["Someone who works with clocks"], ["Someone who looks after gardens", 'W'], ["Someone who tells fortunes", 'W'], ["Someone who writes scary stories", 'W']],
       proof: [["repaired sea clocks", "ships' timepieces"]], why: "The next sentence explains it. The word parts help too: “horo” comes from a Greek word for hour, and “-ologist” is someone who studies something.", hint: "Don't stop at the word. Read the sentence straight after it." },
-    { t: 'notes', id: 'c1-n2', texts: ['clerk', 'lift', 'torn'], keep: ["The culprit is afraid of heights.", "The clock stopped before the storm.", "The clock is going to a clock expert."], leave: ["The lift is oiled on Tuesdays.", "The guest wore a great many scarves.", "The hotel's best room is on the top floor."] },
+    { t: 'notes', quip: "Those are the ones. I also wrote down the sock.", id: 'c1-n2', texts: ['clerk', 'lift', 'torn'], keep: ["The culprit is afraid of heights.", "The clock stopped before the storm.", "The clock is going to a clock expert."], leave: ["The lift is oiled on Tuesdays.", "The guest wore a great many scarves.", "The hotel's best room is on the top floor."] },
     { t: 'city', id: 'c1-w2', skill: 'words', texts: ['torn', 'guide2'], ask: "Where is the horologist's workshop?", from: 'valparaiso', right: 'greenwich',
       cities: { greenwich: null,
         singapore: [['gardener', 'happy', "A horologist? No, no. I am a horticulturist. Plants! Hours are somebody else's problem."], ['pip', 'oops', "They both start with “hor”."], ['gardener', 'calm', "So does “horse”. I don't do those either."]],
@@ -226,7 +226,7 @@
     { t: 'q', id: 'c1-13', skill: 'build', texts: ['shiplog', 'diary'].slice(0, 1), ask: "Why is a ship's log written in short notes with dates?",
       opts: [["So that events are recorded quickly and in order"], ["So that readers feel excited and want more", 'X'], ["So that readers are persuaded to buy a ticket", 'X'], ["So that nobody else can understand it", 'G']],
       proof: null, why: "A log is for facts: what happened, and when. That is why it is so useful to a detective. Nobody writing it was trying to impress anyone.", hint: "Think about who writes a log, and what the weather might be doing at the time." },
-    { t: 'notes', id: 'c1-n3', texts: ['ruth', 'report', 'shiplog'], keep: ["The culprit is allergic to cats.", "The clock was broken weeks before the storm.", "N.A., from the galley, found the way."], leave: ["Pendulum is fourteen years old.", "The visitor forgot an umbrella.", "The captain never answered the clockmaker."] },
+    { t: 'notes', quip: "Those are the ones. I also drew Pendulum. He came out as a loaf.", id: 'c1-n3', texts: ['ruth', 'report', 'shiplog'], keep: ["The culprit is allergic to cats.", "The clock was broken weeks before the storm.", "N.A., from the galley, found the way."], leave: ["Pendulum is fourteen years old.", "The visitor forgot an umbrella.", "The captain never answered the clockmaker."] },
     { t: 'city', id: 'c1-w3', skill: 'key-ideas', texts: ['ruth', 'shiplog'], ask: "“Meet me where the voyage ended.” Where is that?", from: 'greenwich', right: 'port',
       cities: { port: null,
         liverpool: [['conductor', 'calm', "The Kestrel Star? She left from here, love. Left. That's the opposite of what you want."], ['pip', 'oops', "I read the first line of the log and got excited."]],
@@ -250,7 +250,8 @@
     { t: 'q', id: 'c1-17', skill: 'key-ideas', texts: ['report', 'diary', 'paper'], ask: "Which summary tells what really happened?",
       opts: [["The clock had stopped, so Nell measured the sun and found the way, but the captain gave the clock the credit"], ["There was a storm, two sails were lost, and there was a grand dinner for gentlemen on the Friday afterwards", 'D'], ["The captain used his clock to save the ship, and a child on the deck played with one of his instruments", 'F'], ["A clockmaker found some rust in an old clock, wrote a long report about it, and never got any reply", 'P']],
       proof: null, why: "A good summary keeps what matters most: the problem, who solved it, and what was hidden.", hint: "Which one would still make sense to somebody who had read nothing else?" },
-    { t: 'warrant', id: 'c1-warrant', skill: 'conclude', answer: 'gloria',
+    { t: 'warrant', id: 'c1-warrant', skill: 'conclude', answer: 'gloria', ask: "Who took the clock?", known: "The notebook says the culprit is left-handed, afraid of heights and allergic to cats.", attach: "Attach three pieces of evidence: one for her left hand, one for the heights and one for the cats.",
+      kinds: { left: 'her left hand', heights: 'her fear of heights', cats: 'the cats' },
       proofs: [["The wet ink smeared along the side of the visitor's hand.", 'left'], ["The guest walked up 160 steps, staring at the wall.", 'heights'], ["The visitor's eyes streamed. There were nine sneezes.", 'cats'], ["The ferry horn sounded for four minutes.", ''], ["The guest had a heavy round box and many scarves.", ''], ["The wheels of the clock were brown with rust.", '']],
       wrong: { hush: "Left-handed, yes. Afraid of heights, yes. But read his file again. Who does he live with?", kipper: "Left-handed, yes. Cats, yes. But would he be afraid of a lift? Look at where he eats his lunch.", waffle: "Heights, yes. Cats, yes. But which hand does he sign with?" },
       why: "Left-handed, afraid of heights and allergic to cats. Each other suspect fits two of the clues. Only Gloria Spin fits all three." },
@@ -273,5 +274,5 @@
       ['pip', 'oops', "Chief? Who used to sit at that empty desk?"]] }
   ];
 
-  window.CASES = [{ id: 'c1', n: 1, title: 'The Clock That Stopped', blurb: 'A famous sea clock is missing. Its label says it saved a ship. Its label may be mistaken.', texts: TEXTS, files: FILES, steps: STEPS, talkabout: "Why do you think the captain said “the clock” instead of “Nell”? Would you have told the newspaper the truth, if you were him? If you were her?" }];
+  (window.CASES ||= []).push({ id: 'c1', n: 1, start: 'wellington', where: 'Wellington', title: 'The Clock That Stopped', blurb: 'A famous sea clock is missing. Its label says it saved a ship. Its label may be mistaken.', texts: TEXTS, files: FILES, steps: STEPS, talkabout: "Why do you think the captain said “the clock” instead of “Nell”? Would you have told the newspaper the truth, if you were him? If you were her?" });
 })();

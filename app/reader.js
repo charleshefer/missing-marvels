@@ -85,7 +85,7 @@ function askQuestion(st, next, mode = 'practice') {
     const right = chosen && !tries && misses < 2, proof = R.good?.size ? [...R.good].map(sentence).join(' … ') : (st.proof || []).map((g) => keysFor(g)[0]).filter(Boolean).map(sentence).join(' … ');
     if (!chosen && st.proof) { R.good = new Set(st.proof.map((g) => keysFor(g)[0]).filter(Boolean)); if (teach) { R.on = [...R.good][0]?.split(':')[0] || R.on; } else if (mode === 'check') R.good = null; }
     if (mode !== 'replay') answered({ skill: st.skill, mode: mode === 'again' ? 'practice' : mode, correct: right, hint: chosen && !right, question: st.ask, given: tries ? given : misses > 1 ? `${first[0]} (chose the wrong lines as proof)` : first[0], expected: first[0], proof, slip: tries ? code : 'proof' });
-    if (right) R.run.right = (R.run.right || 0) + 1;
+    if (right) (R.run.got ||= {})[st.id] = 1;
     const cheer = right ? 'Exactly right.' : chosen ? 'Got there.' : 'Not this time.';
     const text = mode === 'check' ? (chosen ? 'Noted. Next one.' : 'Noted. That was a tricky one.') : `${cheer} ${chosen ? '' : `The answer is “${first[0]}”. `}${st.why || ''}`;
     R.prove = null; drawTexts();
@@ -96,6 +96,7 @@ function askQuestion(st, next, mode = 'practice') {
 }
 
 const STEP = {
+  fly(st, next) { frame('', true); travel(st.from, st.to, next); },
   talk(st, next) { frame('', true); talk({ title: R.title, lines: st.lines }, next); },
   q(st, next) { askQuestion(st, next, st.mode || R.mode); },
 
@@ -110,7 +111,7 @@ const STEP = {
         if (good < 3 && tries < 2) return draw(say('chief', 'calm', `${['None', 'One', 'Two'][good]} of those would help us catch somebody. Cross each one out in your head. Which would you miss?`, 'hint'));
         if (R.mode !== 'replay') answered({ skill: 'key-ideas', mode: 'practice', correct: good === 3 && tries === 1, hint: good === 3, question: 'Keep the three facts that help the case most.', given: firstPick, expected: st.keep.join(' / '), slip: 'D' });
         R.run.notes = [...(R.run.notes || []), ...st.keep];
-        $('.job').innerHTML = `<h2>In the notebook</h2><ul class="kept">${st.keep.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>${say('pip', 'happy', good === 3 ? 'Those are the ones. I wrote down the cocoa as well. I can’t help it.' : 'These three do the work. The others are true, but nobody would miss them.')}<button class="btn" data-next>Next</button>`;
+        $('.job').innerHTML = `<h2>In the notebook</h2><ul class="kept">${st.keep.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>${say('pip', 'happy', good === 3 ? st.quip : 'These three do the work. The others are true, but nobody would miss them.')}<button class="btn" data-next>Next</button>`;
         $('[data-next]').onclick = next;
       };
     };
@@ -150,21 +151,21 @@ const STEP = {
 
   /* Name the culprit, then attach the three lines that prove it. */
   warrant(st, next) {
-    let wrong = null; const ruled = new Set(), lead = `<h2>Who took the clock?</h2>`;
+    let wrong = null; const ruled = new Set(), lead = `<h2>${esc(st.ask)}</h2>`;
     const cards = (msg = '') => {
-      frame(`${lead}<p>The notebook says the culprit is left-handed, afraid of heights and allergic to cats. Read all four files.</p>${msg}<div class="suspects">${R.files.map((f) => `<button class="suspect" data-w="${f.who}" ${ruled.has(f.who) ? 'disabled' : ''}>${personSVG(f.who)}<h3>${esc(f.name)}</h3><p>${f.text[0].split('|').map(esc).join(' ')}</p></button>`).join('')}</div>`, true);
+      frame(`${lead}<p>${esc(st.known)} Read all four files.</p>${msg}<div class="suspects">${R.files.map((f) => `<button class="suspect" data-w="${f.who}" ${ruled.has(f.who) ? 'disabled' : ''}>${personSVG(f.who)}<h3>${esc(f.name)}</h3><p>${f.text[0].split('|').map(esc).join(' ')}</p></button>`).join('')}</div>`, true);
       $$('.suspect').forEach((b) => b.onclick = () => { const w = b.dataset.w; if (w === st.answer) return attach(); wrong ||= R.files.find((f) => f.who === w).name; ruled.add(w); cards(say('chief', 'calm', st.wrong[w], 'hint')); });
     };
     const attach = () => {
       const on = new Set(), all = shuffled(st.proofs, (S.name || 'x') + st.id); let misses = 0;
       const draw = (msg = '') => {
-        frame(`<h2>The judge wants proof.</h2><p>Attach three pieces of evidence: one for her left hand, one for the heights and one for the cats.</p>${msg}<div class="opts facts">${all.map((p, i) => `<button class="opt" aria-pressed="${on.has(i)}" data-i="${i}">${esc(p[0])}</button>`).join('')}</div><button class="btn" data-send ${on.size === 3 ? '' : 'disabled'}>Send for the warrant</button>`, true);
+        frame(`<h2>The judge wants proof.</h2><p>${esc(st.attach)}</p>${msg}<div class="opts facts">${all.map((p, i) => `<button class="opt" aria-pressed="${on.has(i)}" data-i="${i}">${esc(p[0])}</button>`).join('')}</div><button class="btn" data-send ${on.size === 3 ? '' : 'disabled'}>Send for the warrant</button>`, true);
         $$('.opt').forEach((b) => b.onclick = () => { const i = +b.dataset.i; on.has(i) ? on.delete(i) : on.size < 3 && on.add(i); $$('.opt').forEach((x) => x.setAttribute('aria-pressed', on.has(+x.dataset.i))); $('[data-send]').disabled = on.size !== 3; });
         $('[data-send]').onclick = () => {
           const kinds = [...on].map((i) => all[i][1]).filter(Boolean);
-          if (kinds.length < 3) { misses++; const miss = ['left', 'heights', 'cats'].filter((k) => !kinds.includes(k)).map((k) => ({ left: 'her left hand', heights: 'her fear of heights', cats: 'the cats' }[k])).join(' or '); return draw(say('chief', 'calm', `The judge sent it back. Nothing there proves ${miss}.`, 'hint')); }
+          if (new Set(kinds).size < 3) { misses++; const miss = Object.keys(st.kinds).filter((k) => !kinds.includes(k)).map((k) => st.kinds[k]).join(' or '); return draw(say('chief', 'calm', `The judge sent it back. Nothing there proves ${miss}.`, 'hint')); }
           const right = !wrong && misses === 0, name = R.files.find((f) => f.who === st.answer).name;
-          if (R.mode !== 'replay') answered({ skill: st.skill, mode: 'practice', correct: right, hint: !right, question: 'Who took the clock? Name the suspect and attach the proof.', given: wrong || (misses ? `${name} (chose the wrong evidence at first)` : name), expected: name, proof: st.proofs.filter((p) => p[1]).map((p) => p[0]).join(' … '), slip: wrong ? 'P' : 'proof' });
+          if (R.mode !== 'replay') answered({ skill: st.skill, mode: 'practice', correct: right, hint: !right, question: `${st.ask} Name the suspect and attach the proof.`, given: wrong || (misses ? `${name} (chose the wrong evidence at first)` : name), expected: name, proof: st.proofs.filter((p) => p[1]).map((p) => p[0]).join(' … '), slip: wrong ? 'P' : 'proof' });
           frame(`<div class="stampwrap">${personSVG(st.answer, { mood: 'oops' })}<div class="stamp">Warrant granted</div></div>${say('chief', 'happy', st.why)}<button class="btn" data-next>Make the arrest</button>`, true);
           $('[data-next]').onclick = next;
         };
@@ -197,11 +198,11 @@ const STEP = {
     };
     draw();
   },
-  startTest(st, next) { R.run.right = 0; frame(`<div class="mid">${personSVG(st.host)}<h2>Now the real thing</h2><p>Three questions on a new text, with no hints. Two out of three makes the lens clearer.</p><button class="btn" data-next>I’m ready</button></div>`, true); $('[data-next]').onclick = next; },
+  startTest(st, next) { R.run.right = 0; R.run.got = {}; frame(`<div class="mid">${personSVG(st.host)}<h2>Now the real thing</h2><p>Three questions on a new text, with no hints. Two out of three makes the lens clearer.</p><button class="btn" data-next>I’m ready</button></div>`, true); $('[data-next]').onclick = next; },
   result(st, next) {
-    const right = R.run.right || 0, pass = tested(st.id, right, 3), lv = levelOf(st.id), s = byId(st.id);
-    if (S.cases.c1) S.cases.c1.breather = 0; const d = today(); if (!d.did.includes('Training: ' + s.label)) d.did.push('Training: ' + s.label); save();
-    frame(`<div class="mid"><div class="biglens">${lensSVG(stateOf(st.id))}</div><h2>${pass ? (lv >= TOP ? 'As sharp as it gets' : 'The lens is clear') : 'Still a bit cloudy'}</h2><p>${right} out of 3. ${pass ? (lv >= TOP ? 'There is nothing left to polish on this one.' : 'Texts that use this lens will get a little trickier now, because you can take it.') : 'That’s fine. Lenses take more than one polish. We’ll leave this one until tomorrow.'}</p><button class="btn" data-next>Back to the map</button></div>`, true);
+    const right = (R.run.right || 0) + Object.keys(R.run.got || {}).length, pass = tested(st.id, right, 3, st.set), lv = levelOf(st.id), s = byId(st.id);
+    S.runs.train = null; for (const c of Object.values(S.cases)) c.breather = 0; const d = today(); if (!d.did.includes('Training: ' + s.label)) d.did.push('Training: ' + s.label); save();
+    frame(`<div class="mid"><div class="biglens">${lensSVG(stateOf(st.id))}</div><h2>${pass ? (lv >= TOP ? 'As sharp as it gets' : 'The lens is clear') : 'Still a bit cloudy'}</h2><p>${right} out of 3. ${pass ? (lv >= TOP ? 'There is nothing left to polish on this one.' : 'Texts that use this lens will get a little trickier now, because you can take it.') : 'That’s fine. Lenses take more than one polish. You can try this one again tomorrow, with new questions. Cases never have to wait.'}</p><button class="btn" data-next>Back to the map</button></div>`, true);
     $('[data-next]').onclick = next;
   }
 };

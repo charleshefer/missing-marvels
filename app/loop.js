@@ -31,13 +31,16 @@ function answered(a) {
   r.seen = 1; trace(r); mark(); save();
 }
 /* Two right out of three in a test raises the level. */
-function tested(id, right, total) {
-  const r = touch(id), pass = right / total >= .6; r.seen = 1;
+function tested(id, right, total, set = 0) {
+  const r = touch(id), pass = right / total >= .6; r.seen = 1; (r.sets ||= {})[r.level ? 'b' : 'a'] = set + 1;
   if (pass) { r.level = Math.min(TOP, (r.level || 0) + 1); r.m = r.level >= TOP ? .95 : .5; r.fails = 0; S.stamps += 10; S.queue = S.queue.filter((x) => x !== id); }
   else { r.m = Math.min(r.m, .5); r.fails = (r.fails || 0) + 1; r.rest = Date.now(); if (r.fails >= 2) S.queue = S.queue.filter((x) => x !== id); }
   trace(r); save(); return pass;
 }
-const resting = (id) => (rec(id)?.fails || 0) > 0 && Date.now() - (rec(id).rest || 0) < 20 * 36e5; // leave a failed test until tomorrow
+const resting = (id) => (rec(id)?.fails || 0) > 0 && !!rec(id).rest && dayKey(new Date(rec(id).rest)) === dayKey(); // leave a failed test until tomorrow
+/* Each level has several tests. A retake gets the next one, so the questions are new. Older saves have no `sets`, but `fails` says how many were used. */
+const testsFor = (id, b) => [TRAINING[id][b], ...(MORE_TESTS[id]?.[b] || [])];
+const nextSet = (id, b) => (rec(id)?.sets?.[b] ?? rec(id)?.fails ?? 0) % testsFor(id, b).length;
 const needsLesson = (id) => !(rec(id)?.m >= SECURE) || rec(id)?.fails > 0;
 
 /* What Pip suggests next. Picked by a grown-up first, then the check, then cases and training by turns. */
@@ -49,7 +52,8 @@ function nextStep() {
   const c = CASES.find((x) => !S.cases[x.id]?.done), run = c && S.cases[c.id];
   const weak = SKILLS.filter((s) => rec(s.id)?.seen && levelOf(s.id) < TOP && !resting(s.id)).sort((a, b) => progress(rec(a.id)) - progress(rec(b.id)) || b.core - a.core)[0];
   // After each stop in a case there is one training suggestion, then the case carries on.
-  if (weak && (!c || run?.breather)) return { go: 'train', id: weak.id, button: 'Train', also: c && { go: 'case', id: c.id, button: 'Carry on with the case' }, mood: 'calm', text: c ? `Good place to stop for a biscuit${nm}. Want to polish the “${weak.label}” lens before we travel on?` : `No new case yet${nm}. Let’s polish the “${weak.label}” lens while we wait.` };
+  if (weak && (!c || run?.breather)) return { go: 'train', id: weak.id, button: 'Train', also: c && { go: 'case', id: c.id, button: 'Carry on with the case' }, mood: 'calm', text: c ? `Good place to stop for a biscuit${nm}. Want to polish the “${weak.label}” lens before we travel on?` : `You have solved every case we have${nm}. The “${weak.label}” lens could still do with a polish.` };
   if (c) return { go: 'case', id: c.id, button: run?.i ? 'Carry on' : 'Open the case', mood: 'happy', text: run?.i ? `Case ${c.n} is still open${nm}. I kept your place.` : `Case ${c.n}${nm}: ${c.title}. ${c.blurb}` };
-  return { mood: 'happy', text: `Every lens I can think of is done for today${nm}. Read something for fun. That’s an order from the Chief.` };
+  const last = CASES.at(-1), wait = SKILLS.filter((s) => levelOf(s.id) < TOP && resting(s.id)).length;
+  return { go: 'case', id: last.id, button: 'Read a case again', mood: 'happy', text: `You have solved every case we have${nm}! ${wait ? `${wait === 1 ? 'One lens is' : 'Some lenses are'} ready for another try tomorrow.` : 'Every lens is as sharp as it gets.'} You can read an old case again whenever you like.` };
 }

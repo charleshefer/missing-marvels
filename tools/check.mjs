@@ -1,6 +1,6 @@
 // Checks the content: every proof line exists in every version, quotes are exact, and right answers don't give themselves away.
-import { createRequire } from 'module'; import path from 'path'; const require = createRequire(import.meta.url), root = path.resolve(import.meta.dirname, '..');
-globalThis.window = globalThis; for (const f of ['skills', 'check', 'training', 'case1', 'story']) require(path.join(root, 'content', f + '.js'));
+import { createRequire } from 'module'; import path from 'path'; import fs from 'fs'; const require = createRequire(import.meta.url), root = path.resolve(import.meta.dirname, '..');
+globalThis.window = globalThis; for (const f of ['skills', 'check', 'training', 'tests', ...fs.readdirSync(path.join(root, 'content')).filter((f) => /^case\d+\.js$/.test(f)).map((f) => f.slice(0, -3)), 'story']) require(path.join(root, 'content', f + '.js'));
 const plain = (t) => t.replace(/\[(.+?)::.+?\]/g, '$1').replace(/^~/, ''), bad = []; let qs = 0, longest = 0, words = {};
 const norm = (t) => t.replace(/[‘’]/g, "'").toLowerCase();
 const sents = (T, v) => (T.text || T[v] || T.steady).flatMap((p) => p.split('|').map(plain));
@@ -22,12 +22,20 @@ function question(where, q, texts, extra = '') {
 for (const st of CHECK.steps) if (st.t === 'q') question('check ' + st.id, st, st.texts.map((t) => CHECK.texts[t]));
 for (const [id, t] of Object.entries(TRAINING)) {
   question(`train ${id} lesson`, t.lesson.q, [t.lesson]); for (const s of t.lesson.steps) if (s[2] && !sents(t.lesson).some((x) => x.includes(s[2]))) bad.push(`train ${id}: teaching line ${s[2]}`);
-  for (const b of ['a', 'b']) { if (t[b].qs.length !== 3) bad.push(`train ${id} ${b}: needs 3 questions`); t[b].qs.forEach((q, i) => question(`train ${id} ${b}${i + 1}`, q, [t[b]])); }
+  for (const b of ['a', 'b']) { 
+    [t[b], ...MORE_TESTS[id][b]].forEach((T, k) => { if (T.qs.length !== 3) bad.push(`train ${id} ${b} test ${k + 1}: needs 3 questions`); T.qs.forEach((q, i) => question(`train ${id} ${b} test ${k + 1} q${i + 1}`, q, [T])); }); }
 }
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+CASES.sort((a, b) => a.n - b.n).forEach((c, i) => { if (c.n !== i + 1) bad.push(`case ${c.n}: out of order`); if (!html.includes(`content/case${c.n}.js`)) bad.push(`case ${c.n}: not loaded by index.html`); });
 for (const c of CASES) {
+  words = {}; const names = c.files.map((f) => f.who), w = c.steps.find((s) => s.t === 'warrant');
+  if (!names.includes(w.answer) || names.some((n) => n !== w.answer && !w.wrong[n])) bad.push(`${w.id}: suspects`);
+  for (const k of Object.keys(w.kinds)) if (w.proofs.filter((p) => p[1] === k).length !== 1) bad.push(`${w.id}: needs one proof of ${k}`);
+  for (const s of c.steps) { if (s.t === 'notes' && (s.keep.length !== 3 || s.leave.length !== 3 || !s.quip)) bad.push(`${s.id}: notes`); if (s.t === 'city' && (!(s.right in s.cities) || Object.keys(s.cities).length !== 3)) bad.push(`${s.id}: cities`); }
+  if (new Set(c.steps.filter((s) => s.id).map((s) => s.id)).size !== c.steps.filter((s) => s.id).length) bad.push(`case ${c.n}: repeated id`);
   for (const st of c.steps) if (st.texts) { for (const t of st.texts) if (!c.texts[t]) bad.push(`${st.id}: no text ${t}`); if (st.t !== 'notes' && st.t !== 'label') question(st.id, st, st.texts.map((t) => c.texts[t])); }
   for (const [id, T] of Object.entries(c.texts)) for (const v of ['steady', 'full']) { const s = sents(T, v), n = s.join(' ').split(/\s+/).length; (words[v] ||= [0, 0]); words[v][0] += n; words[v][1] += s.length; }
+  for (const [v, [n, s]] of Object.entries(words)) console.log(`  case ${c.n} texts, ${v}: ${n} words, ${(n / s).toFixed(1)} words a sentence`);
 }
-for (const [v, [n, s]] of Object.entries(words)) console.log(`  case texts, ${v}: ${n} words, ${(n / s).toFixed(1)} words a sentence`);
 console.log(`  ${qs} questions, right answer clearly the longest in ${longest}`);
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log('  content is consistent');

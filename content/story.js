@@ -19,12 +19,12 @@ window.CHAPTERS = [
     ['pip', 'calm', "There's a library card in it. Really old. It says “Best Reader in the Bureau”. The name has been scratched out."],
     ['kea', 'oops', "Kraa. Kraa."],
     ['pip', 'oops', "He never makes that noise. He only makes it when somebody he knows has left."]] },
-  { title: 'Forty pages, unopened', when: (S, share) => S.cases.c1?.done && share >= .4, lines: [
+  { title: 'Forty pages, unopened', when: (S, share) => S.cases.c1?.done && (share >= .4 || S.cases.c2?.done), lines: [
     ['chief', 'oops', "You've found the card. I suppose you were bound to. You do read things."],
     ['chief', 'calm', "Years ago, somebody at that desk sent me a report. It said that a museum label was a lie. It was marked “urgent”. It was forty pages long."],
     ['pip', 'calm', "What did it say?"],
     ['chief', 'oops', "I don't know, Pip. I put it in a pile. I said that I would read it later."]] },
-  { title: 'A coat on the hook', when: (S, share) => S.cases.c1?.done && share >= .75, lines: [
+  { title: 'A coat on the hook', when: (S, share) => S.cases.c1?.done && (share >= .75 || S.cases.c3?.done), lines: [
     ['pip', 'happy', "{name}! There's a wet green coat on the hook by the door! It wasn't there this morning!"],
     ['chief', 'oops', "And the report is gone from my pile."],
     ['pip', 'oops', "There's a note. “I waited nine years for someone to read this. I think I have found them. The next label is much worse. O.F.”"],
