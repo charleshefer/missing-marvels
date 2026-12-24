@@ -315,7 +315,7 @@
       ['tariq', 'happy', "We had eleven new schools this week! One of them is counting frogs!"],
       ['pip', 'happy', "I count everything now! There are two hundred and six steps up to our office! Two hundred and seven if you fall!"],
       ['ondine', 'calm', "“{name}, I have been counting as well. This is the ninth label. I took them all by myself, and I was rather proud of that. Rule 2 says, ‘Nobody counts alone.’ I have written it on my hand. O.F.”"],
-      ['chief', 'oops', "She didn't steal them by herself. Eight different people have been arrested."],
+      ['chief', 'oops', "She didn't steal them by herself. Nine different people have been arrested."],
       ['pip', 'happy', "Then who's counting, Chief?"]] }
   ];
 
