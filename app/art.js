@@ -75,6 +75,12 @@
     wayne: { skin: '#e2b48c', hair: '#8a5a2f', style: 'short', coat: '#77a648', trim: '#f0e4c4', x: ['cap'] },
     cafeowner: { skin: '#c98d5e', hair: '#2b1b14', style: 'bun', coat: '#2f8f7a', trim: '#fff', x: ['pearls'] },
     moira: { skin: '#9a6240', hair: '#8b939b', style: 'bob', coat: '#1f8a8a', trim: '#f6b93b', x: ['stripes'] },
+    bettie: { skin: '#e9bd98', hair: '#c4502a', style: 'short', coat: '#c0563f', trim: '#fff', x: ['tash'] },
+    lightkeeper: { skin: '#7a4a2c', hair: '#8b939b', style: 'short', coat: '#1b3550', trim: '#f6b93b', x: ['cap'] },
+    daniels: { skin: '#a5714a', hair: '#2b2026', style: 'bun', coat: '#4a4585', trim: '#f6dca0', x: ['specs', 'pearls'] },
+    pieter: { skin: '#eab58d', hair: '#8a5a2f', style: 'curl', coat: '#d98a2b', trim: '#1f8a8a', x: ['tash'] },
+    stallkeeper: { skin: '#b97c4d', hair: '#1d1a1a', style: 'plaits', coat: '#527a35', trim: '#f6dca0', x: ['flower'] },
+    lettie: { skin: '#8a5a3a', hair: '#2a1d18', style: 'wave', coat: '#e35d8f', trim: '#fff', x: ['pearls'] },
     clerk: { skin: '#c68a5c', hair: '#2b1b14', style: 'bun', coat: '#a8432a', trim: '#f3b98a', x: ['flower'] },
     ruth: { skin: '#7a4a2c', hair: '#8b939b', style: 'afro', coat: '#4a4585', trim: '#8d86c9', x: ['specs'] },
     librarian: { skin: '#e9bd98', hair: '#77808a', style: 'short', coat: '#527a35', trim: '#dbe6ae', x: ['specs'] },
@@ -119,6 +125,10 @@
     constantia: ['Constantia', 'cape', 18.42, -34.03], kirsten: ['Kirstenbosch', 'cape', 18.432, -33.988], company: ['Company’s Garden', 'cape', 18.417, -33.928], boschen: ['Boschendal', 'cape', 18.975, -33.875],
     speech: ['Cape Town', 'cape', 18.42, -33.92], point2: ['Cape Point', 'cape', 18.49, -34.35], greenpoint: ['Green Point', 'cape', 18.401, -33.901], slangkop: ['Slangkop', 'cape', 18.319, -34.149], kommetjie: ['Kommetjie', 'cape', 18.33, -34.14], llandudno: ['Llandudno', 'cape', 18.343, -34.007],
     noordhoek: ['Noordhoek', 'cape', 18.375, -34.1], houtbay: ['Hout Bay', 'cape', 18.35, -34.045], kalkbay: ['Kalk Bay', 'cape', 18.449, -34.128], gordonsbay: ['Gordon’s Bay', 'cape', 18.87, -34.155],
+    stars: ['Observatory', 'cape', 18.477, -33.934], phila: ['Philadelphia', 'cape', 18.58, -33.666], darling: ['Darling', 'cape', 18.38, -33.377], atlantis: ['Atlantis', 'cape', 18.49, -33.567], agulhas: ['Cape Agulhas', 'cape', 20.0, -34.83], point3: ['Cape Point', 'cape', 18.49, -34.35],
+    hangklip: ['Cape Hangklip', 'cape', 18.83, -34.385], malmes: ['Malmesbury', 'cape', 18.73, -33.46], worcester: ['Worcester', 'cape', 19.44, -33.645], strand: ['Strand', 'cape', 18.83, -34.115],
+    bell: ['Cape Town', 'cape', 18.42, -33.91], blouberg: ['Bloubergstrand', 'cape', 18.46, -33.8], camps: ['Camps Bay', 'cape', 18.378, -33.951], muizen2: ['Muizenberg', 'cape', 18.47, -34.105], melkbos: ['Melkbosstrand', 'cape', 18.44, -33.72], koeberg: ['Koeberg', 'cape', 18.435, -33.676],
+    yzer: ['Yzerfontein', 'cape', 18.16, -33.345], pater: ['Paternoster', 'cape', 17.89, -32.81], saldanha: ['Saldanha', 'cape', 17.94, -33.01], langebaan: ['Langebaan', 'cape', 18.03, -33.09],
     maps: ['Singapore', 'singapore', 103.85, 1.295], ubin: ['Pulau Ubin', 'singapore', 103.965, 1.412], coney: ['Coney Island', 'singapore', 103.922, 1.409], stjohn: ['St John’s Island', 'singapore', 103.85, 1.22], pinang: ['Tanjung Pinang', 'singapore', 104.45, 0.93], uban: ['Tanjung Uban', 'singapore', 104.22, 1.07], penyengat: ['Penyengat', 'singapore', 104.41, 0.93], senja: ['Pulau Senja', 'singapore', 103.62, 1.13], kosong: ['Pulau Kosong', 'singapore', 104.2, 1.27], dua: ['Pulau Dua', 'singapore', 103.72, 1.15] })) { const m = MAPS[map]; PLACES[id] = [name, Math.round((lon - m.lon) * m.kx), Math.round((m.lat - lat) * m.ky), map]; }
   const arc = ([x, y], [u, v]) => `M${x} ${y}Q${(x + u) / 2} ${Math.min(y, v) - Math.min(90, 30 + Math.hypot(u - x, v - y) / 5)} ${u} ${v}`;
   const pin = (n, [x, y], { on, left, size }) => `<g class="pin${on ? ' on' : ''}" transform="translate(${x * (1 - size)} ${y * (1 - size)}) scale(${size})">${p(`M${x} ${y}C${x - 16} ${y - 20} ${x - 14} ${y - 40} ${x} ${y - 40}S${x + 16} ${y - 20} ${x} ${y}z`, on ? '#f6b93b' : '#dce8ec')}${c(x, y - 27, 6, INK)}<text x="${x + (left ? -20 : 20)}" y="${y - 18}" text-anchor="${left ? 'end' : 'start'}">${n}</text></g>`;
@@ -128,9 +138,10 @@
     const local = MAPS[PLACES[pins[0].id][3]], tall = matchMedia('(orientation: portrait)').matches, at = {};
     let last = null;
     for (const id of [...route, ...pins.map((x) => x.id)]) { if (at[id]) { last = at[id]; continue; } let [, x, y] = PLACES[id]; if (!local && last) for (const o of [-1200, 1200]) if (Math.abs(x + o - last[0]) + 200 < Math.abs(x - last[0])) { x += o; break; } last = at[id] = [x, y]; }
-    const P = pins.map((x) => at[x.id]), mid = P.reduce((n, q) => n + q[0], 0) / P.length, near = (q) => P.some((z) => z[0] > q[0] && (z[0] - q[0] < 50 && Math.abs(z[1] - q[1]) < 60 || z[0] - q[0] < 200 && Math.abs(z[1] - q[1]) < 35)), left = (q) => P.length > 1 && (near(q) || (q[0] > mid && q[0] - Math.min(...P.map((z) => z[0])) > 300));
-    const span = Math.max(...P.map((q) => q[0])) - Math.min(...P.map((q) => q[0])), size = Math.max(1, (span + 320) / (tall ? 520 : 1000)); // pins stay readable on a wide map
-    let x = Math.min(...P.map((q) => q[0] - (left(q) ? 260 : 60) * size)), y = Math.min(...P.map((q) => q[1])) - 200, w = Math.max(...P.map((q) => q[0] + (left(q) ? 60 : 260) * size)) - x, h = Math.max(...P.map((q) => q[1])) + 110 - y;
+    const P = pins.map((x) => at[x.id]), span = (i) => Math.max(...P.map((q) => q[i])) - Math.min(...P.map((q) => q[i]));
+    const size = Math.max(1, (span(0) + 320) / (tall ? 520 : 1000), (span(1) + 310) / (tall ? 900 : 620)); // pins stay readable on a big map
+    const mid = P.reduce((n, q) => n + q[0], 0) / P.length, near = (q) => P.some((z) => z[0] > q[0] && (z[0] - q[0] < 50 * size && Math.abs(z[1] - q[1]) < 60 * size || z[0] - q[0] < 200 * size && Math.abs(z[1] - q[1]) < 35 * size)), left = (q) => P.length > 1 && (near(q) || (q[0] > mid && q[0] - Math.min(...P.map((z) => z[0])) > 300));
+    let x = Math.min(...P.map((q) => q[0] - (left(q) ? 260 : 60) * size)), y = Math.min(...P.map((q) => q[1])) - 120 - 80 * size, w = Math.max(...P.map((q) => q[0] + (left(q) ? 60 : 260) * size)) - x, h = Math.max(...P.map((q) => q[1])) + 110 - y;
     const least = tall ? 560 : 760; if (w < least) { x -= (least - w) / 2; w = least; }
     if (beside) { const share = tall ? .3 : .22, more = w / (1 - share) - w; x -= more; w += more; }
     const lines = route.slice(1).map((b, i) => l(arc(at[route[i]], at[b]), '#f6b93b', 4 * size, `stroke-dasharray="${2 * size} ${12 * size}"${i === route.length - 2 ? ' class="fly"' : ''}`)).join('');
